@@ -1,0 +1,273 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="爱⑨之家 · 实用文字工具集：倒立文字、汉字转拼音、简繁转换、竖排文字、火星文、蝌蚪文、图片Base64、DOC/DOCX逐页转图片打包ZIP。">
+<title>实用文字工具集 · 爱⑨之家</title>
+<link rel="icon" href="9.ico" type="image/x-icon">
+<link rel="stylesheet" href="css/tools.css">
+</head>
+<body>
+<div class="wrap">
+
+    <!-- ========== 页头 ========== -->
+    <header class="header">
+        <div class="logo9">⑨</div>
+        <div class="hd-txt">
+            <h1>爱⑨之家 · <em>实用文字工具集</em></h1>
+            <p>倒立文字 / 汉字拼音 / 简繁互转 / 竖排文字 / 火星文 / 蝌蚪文 / 图片 Base64 / 文档转图片</p>
+        </div>
+    </header>
+
+    <!-- ========== 标签 ========== -->
+    <nav class="tabs" id="tabs">
+        <div class="tab on" data-p="daoli">倒立文字</div>
+        <div class="tab" data-p="pinyin">拼音</div>
+        <div class="tab" data-p="jianfan">简 ⇄ 繁</div>
+        <div class="tab" data-p="shuwen">竖排文字</div>
+        <div class="tab" data-p="huoxing">火星文</div>
+        <div class="tab" data-p="kedou">蝌蚪文</div>
+        <div class="tab" data-p="b64">图片转 Base64</div>
+        <div class="tab" data-p="doc">文档转图片 · ZIP</div>
+    </nav>
+
+    <!-- ========== 1.倒立文字 ========== -->
+    <section class="panel on" id="panel-daoli">
+        <div class="card">
+            <div class="card-h"><h2>倒立文字生成器</h2><span class="tip">把字「翻过来」或「镜像」，适合做个性签名、标题</span></div>
+            <div class="stack">
+                <textarea id="daoli-in" placeholder="输入要转换的文字，例如：LoveBaka"></textarea>
+            </div>
+            <div class="opts" style="margin-top:10px">
+                <label class="opt"><input type="checkbox" id="daoli-flip" checked><span class="dot"></span>上下翻转</label>
+                <label class="opt"><input type="checkbox" id="daoli-mirror"><span class="dot"></span>左右镜像</label>
+                <label class="opt"><input type="checkbox" id="daoli-reverse"><span class="dot"></span>文字顺序倒序</label>
+            </div>
+            <div class="row" style="margin-top:12px">
+                <button class="btn" data-act="daoli-go">生成倒立文字</button>
+                <button class="btn ghost" data-act="daoli-swap">结果回填</button>
+                <button class="btn ghost" data-copy="daoli-out">复制结果</button>
+                <button class="btn ghost" data-clear="daoli-in,daoli-out">清空</button>
+            </div>
+            <div class="io-label" style="margin-top:12px"><span>输出</span><span class="meta">英文字母 / 数字 / 符号可完整翻转；汉字无法上下倒置，会原样保留</span></div>
+            <textarea class="out-area" id="daoli-out" placeholder="转换结果会出现在这里"></textarea>
+        </div>
+    </section>
+
+    <!-- ========== 2. 拼音 ========== -->
+    <section class="panel" id="panel-pinyin">
+        <div class="card">
+            <div class="card-h"><h2>汉字转拼音</h2><span class="tip">内置 10000+ 汉字读音字典，多音字取常用读音</span></div>
+            <textarea id="py-in" placeholder="输入汉字，例如：今天也要元气满满地进行恶作剧！"></textarea>
+            <div class="opts" style="margin-top:10px">
+                <label class="opt"><input type="radio" name="py-mode" value="full" checked><span class="dot"></span>全拼</label>
+                <label class="opt"><input type="radio" name="py-mode" value="initial"><span class="dot"></span>首字母</label>
+                <label class="opt"><input type="checkbox" id="py-upper" checked><span class="dot"></span>首字母大写</label>
+                <label class="opt"><input type="checkbox" id="py-space" checked><span class="dot"></span>每字空格分隔</label>
+            </div>
+            <div class="io-label" style="margin-top:12px"><span>声调标注</span><span class="meta">带声调时使用上下文词库，多音字（如「重庆」chóng qìng）也能读对</span></div>
+            <div class="opts">
+                <label class="opt"><input type="radio" name="py-tone" value="none" checked><span class="dot"></span>不标声调</label>
+                <label class="opt"><input type="radio" name="py-tone" value="symbol"><span class="dot"></span>声调符号 qí</label>
+                <label class="opt"><input type="radio" name="py-tone" value="num"><span class="dot"></span>数字声调 qi2</label>
+            </div>
+            <div class="row" style="margin-top:12px">
+                <button class="btn" data-act="py-go">转拼音</button>
+                <button class="btn ghost" data-copy="py-out">复制结果</button>
+                <button class="btn ghost" data-clear="py-in,py-out">清空</button>
+            </div>
+            <div class="io-label" style="margin-top:12px"><span>输出</span><span class="meta" id="py-meta"></span></div>
+            <textarea class="out-area" id="py-out" placeholder="拼音结果"></textarea>
+        </div>
+    </section>
+
+    <!-- ========== 3. 简繁 ========== -->
+    <section class="panel" id="panel-jianfan">
+        <div class="card">
+            <div class="card-h"><h2>简体 ⇄ 繁体 转换</h2><span class="tip">4792 组简繁对照字表</span></div>
+            <textarea id="jf-in" placeholder="输入文字，例如：结庐东南山"></textarea>
+            <div class="row" style="margin-top:12px">
+                <button class="btn" data-act="jf-trad">转 繁 体</button>
+                <button class="btn purple" data-act="jf-simp">转 简 体</button>
+                <button class="btn ghost" data-act="jf-swap">结果回填</button>
+                <button class="btn ghost" data-copy="jf-out">复制结果</button>
+                <button class="btn ghost" data-clear="jf-in,jf-out">清空</button>
+            </div>
+            <div class="io-label" style="margin-top:12px"><span>输出</span></div>
+            <textarea class="out-area" id="jf-out" placeholder="转换结果"></textarea>
+        </div>
+    </section>
+
+    <!-- ========== 4. 竖文 ========== -->
+    <section class="panel" id="panel-shuwen">
+        <div class="card">
+            <div class="card-h"><h2>竖排文字（竖文）转换</h2><span class="tip">用制表符把文字排成古代竖排书的样子</span></div>
+            <textarea id="sw-in" placeholder="输入文字，支持换行分段，例如：琪露诺是最强的！"></textarea>
+            <div class="params" style="margin-top:10px">
+                <div class="param">
+                    <label>边框样式</label>
+                    <select id="sw-tpl">
+                        <option value="0">细线 ┏ ┓ ┗</option>
+                        <option value="1" selected>双线 ╔ ╗ ╚</option>
+                        <option value="2">圆角 ┌ ┐ └</option>
+                        <option value="3">无框</option>
+                        <option value="4">竖线 ｜</option>
+                    </select>
+                </div>
+                <div class="param"><label>每列字数</label><input type="number" id="sw-w" value="20" min="4" max="60"></div>
+                <div class="param"><label>每格行高</label><input type="number" id="sw-h" value="8" min="2" max="30"></div>
+            </div>
+            <div class="opts" style="margin-top:10px">
+                <label class="opt"><input type="checkbox" id="sw-trad"><span class="dot"></span>同时转成繁体</label>
+            </div>
+            <div class="row" style="margin-top:12px">
+                <button class="btn" data-act="sw-go">生成竖文</button>
+                <button class="btn ghost" data-copy="sw-out">复制结果</button>
+                <button class="btn ghost" data-clear="sw-in">清空输入</button>
+            </div>
+            <div class="io-label" style="margin-top:12px"><span>输出（请用等宽 / 像素字体查看，效果最佳）</span><span class="meta" id="sw-meta"></span></div>
+            <div class="out-pre" id="sw-out" style="display:none"></div>
+            <div id="sw-empty" class="meta" style="padding:8px 2px">尚未生成。</div>
+        </div>
+    </section>
+
+    <!-- ========== 5. 火星文 ========== -->
+    <section class="panel" id="panel-huoxing">
+        <div class="card">
+            <div class="card-h"><h2>火星文转换</h2><span class="tip">4792 组简体 ↔ 火星文对照（千禧非主流风）</span></div>
+            <textarea id="hx-in" placeholder="输入文字，例如：我爱你，你是我心里的光"></textarea>
+            <div class="row" style="margin-top:12px">
+                <button class="btn pink" data-act="hx-go">转 火 星 文</button>
+                <button class="btn ghost" data-act="hx-back">火星文 → 简体</button>
+                <button class="btn ghost" data-act="hx-swap">结果回填</button>
+                <button class="btn ghost" data-copy="hx-out">复制结果</button>
+                <button class="btn ghost" data-clear="hx-in,hx-out">清空</button>
+            </div>
+            <div class="io-label" style="margin-top:12px"><span>输出</span></div>
+            <textarea class="out-area" id="hx-out" placeholder="转换结果"></textarea>
+        </div>
+    </section>
+
+    <!-- ========== 6. 蝌蚪文 ========== -->
+    <section class="panel" id="panel-kedou">
+        <div class="card">
+            <div class="card-h"><h2>蝌蚪文转换</h2><span class="tip">小蝌蚪文 ⇄ 普通文字，带校验码，转回去不会错</span></div>
+            <textarea id="kd-in" placeholder="输入普通文字，或粘贴一段蝌蚪文"></textarea>
+            <div class="row" style="margin-top:12px">
+                <button class="btn" data-act="kd-enc">文字 → 蝌蚪文</button>
+                <button class="btn purple" data-act="kd-dec">蝌蚪文 → 文字</button>
+                <button class="btn ghost" data-act="kd-swap">结果回填</button>
+                <button class="btn ghost" data-copy="kd-out">复制结果</button>
+                <button class="btn ghost" data-clear="kd-in,kd-out">清空</button>
+            </div>
+            <div class="io-label" style="margin-top:12px"><span>输出</span><span class="meta">蝌蚪文由特殊 Unicode 字符组成，部分聊天软件可能显示不全</span></div>
+            <textarea class="out-area" id="kd-out" placeholder="转换结果"></textarea>
+        </div>
+    </section>
+
+    <!-- ========== 7. 图片 Base64 ========== -->
+    <section class="panel" id="panel-b64">
+        <div class="card">
+            <div class="card-h"><h2>图片转 Base64</h2><span class="tip">本地处理，图片不上传服务器</span></div>
+            <div class="drop" id="b64-drop">
+                <b>点击选择图片</b>，或把图片拖进来<br>
+                <span class="meta">支持 PNG / JPG / GIF / WEBP / SVG，建议小于 5MB</span>
+            </div>
+            <input type="file" id="b64-file" accept="image/*" hidden>
+            <div class="preview-box" id="b64-preview">
+                <img id="b64-img" alt="预览">
+            </div>
+            <div class="row" style="margin-top:12px">
+                <button class="btn" data-copy="b64-out">复制 Base64</button>
+                <button class="btn ghost" data-copy="b64-dataurl">复制 DataURL</button>
+                <button class="btn ghost" data-act="b64-txt">下载为 .txt</button>
+                <button class="btn ghost" data-act="b64-css">生成 CSS 背景代码</button>
+            </div>
+            <div class="io-label" style="margin-top:12px"><span>DataURL（可直接放进 &lt;img src&gt;）</span><span class="meta" id="b64-meta"></span></div>
+            <input type="text" id="b64-dataurl" readonly placeholder="data:image/png;base64,...">
+            <div class="io-label" style="margin-top:10px"><span>纯 Base64 编码</span></div>
+            <textarea class="b64-out" id="b64-out" readonly placeholder="纯 base64 字符串"></textarea>
+        </div>
+
+        <div class="card">
+            <div class="card-h"><h2>Base64 转回图片</h2><span class="tip">粘贴 DataURL 或纯 Base64，还原并下载</span></div>
+            <textarea id="b64r-in" placeholder="data:image/png;base64,iVBORw0KGgo...&#10;（也可以只粘贴 base64 部分）"></textarea>
+            <div class="row" style="margin-top:10px">
+                <button class="btn" data-act="b64r-go">还原成图片</button>
+                <button class="btn ghost" data-act="b64r-dl">下载图片</button>
+                <button class="btn ghost" data-clear="b64r-in">清空输入</button>
+            </div>
+            <div class="meta" id="b64r-meta" style="margin-top:8px">尚未还原</div>
+            <div class="preview-box" id="b64r-preview"><img id="b64r-img" alt="还原预览"></div>
+        </div>
+    </section>
+
+    <!-- ========== 8. 文档转图片 ========== -->
+    <section class="panel" id="panel-doc">
+        <div class="card">
+            <div class="card-h"><h2>文档逐页转图片 · 打包 ZIP</h2><span class="tip">本地渲染，不上传服务器</span></div>
+            <div class="drop doc-drop" id="doc-drop">
+                <b>点击选择 .docx 文件</b>，或拖进来<br>
+                <span class="meta">把 Word 内容按 A4 分页，每页转成一张图片并标注页码，最后一键打包成 ZIP</span>
+            </div>
+            <input type="file" id="doc-file" accept=".docx,.doc" hidden>
+            <div class="params" style="margin-top:10px">
+                <div class="param">
+                    <label>清晰度</label>
+                    <select id="doc-scale">
+                        <option value="1.5">标准 1.5x</option>
+                        <option value="2" selected>高清 2x</option>
+                        <option value="3">超清 3x</option>
+                    </select>
+                </div>
+                <div class="param">
+                    <label>页码位置</label>
+                    <select id="doc-no" disabled>
+                        <option value="bottom" selected>页脚居中</option>
+                        <option value="corner">右下角</option>
+                    </select>
+                </div>
+                <div class="param">
+                    <label>页码开关</label>
+                    <label class="chk"><input type="checkbox" id="doc-pageno"> 显示页码</label>
+                </div>
+            </div>
+            <div class="io-label" style="margin-top:12px"><span>没有 .docx？直接粘贴文字也行（按纯文本分页）</span></div>
+            <textarea id="doc-text" placeholder="也可以在这里粘贴文字，点「用文字排版」生成分页图片"></textarea>
+            <div class="row" style="margin-top:10px">
+                <button class="btn purple" data-act="doc-text-go">用文字排版</button>
+                <button class="btn ghost" data-act="doc-clear">清空重来</button>
+            </div>
+            <div class="doc-progress" id="doc-progress"><i></i></div>
+            <div class="io-label" style="margin-top:10px"><span class="pill" id="doc-status">等待选择文件</span></div>
+            <div class="row" style="margin-top:10px">
+                <button class="btn" id="doc-zip" disabled>打包 ZIP 下载</button>
+                <button class="btn ghost" id="doc-pdfish" disabled>下载全部（逐张）</button>
+            </div>
+            <div class="page-grid" id="doc-pages"></div>
+        </div>
+    </section>
+
+    <div class="footnote">
+        爱⑨之家 · 实用文字工具集 ｜ 字典数据来自公开的简繁 / 拼音 / 火星文 / 蝌蚪文字表<br>
+        纯前端处理，不联网也能用 ｜ <a href="https://wyppony.github.io/lovebaka" target="_blank" rel="noopener">返回主页 →</a>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- 文档离屏渲染区 -->
+<div id="docRenderStage"><div class="doc-render" id="docRender"></div></div>
+
+<script src="js/vendor/jszip.min.js"></script>
+<script src="js/vendor/mammoth.min.js"></script>
+<script src="js/vendor/html2canvas.min.js"></script>
+<script src="js/vendor/pinyin-pro.min.js"></script>
+<script src="js/dict-jianfan.js"></script>
+<script src="js/dict-huoxing.js"></script>
+<script src="js/dict-pinyin.js"></script>
+<script src="js/dict-kedou.js"></script>
+<script src="js/tools-app.js"></script>
+</body>
+</html>
