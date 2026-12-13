@@ -1,127 +1,904 @@
-<!DOCTYPE html>
-<html lang="en">
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>琪露诺计算器</title>
-    <style>
-        body {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            background-color: #f4f4f9;
-            background-image: url(琪露诺.jpg);
-            background-repeat: no-repeat;
-            background-size: cover;
-            background-position: center center;
-            background-attachment: fixed;
-            font-family: Arial, sans-serif;
-        }
-        .calculator {
-            border: 1px solid #ccc;
-            padding: 20px;
-            border-radius: 5px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            background-color: #e0f7fa; /* 浅蓝色背景 */
-        }
-        input[type="text"] {
-            width: 280px;
-            padding: 15px;
-            margin-bottom: 10px;
-            text-align: right;
-            font-size: 18px;
-            border: 1px solid #ddd;
-            border-radius: 3px;
-        }
-        .buttons {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-        }
-        button {
-            padding: 15px;
-            font-size: 18px;
-            cursor: pointer;
-            border: none;
-            border-radius: 3px;
-            background-color: #b2ebf2; /* 浅蓝色按钮 */
-            transition: background-color 0.3s;
-        }
-        button:hover {
-            background-color: #80deea;
-        }
-        .operator {
-            background-color: #64b5f6; /* 更深的蓝色按钮 */
-        }
-        .operator:hover {
-            background-color: #4fc3f7;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>琪露诺计算器 · 数字⑨化器</title>
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 30px 16px 40px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background-color: #add8e6;
+    background-image: url(琪露诺.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+    font-family: Arial, "Microsoft YaHei", sans-serif;
+    color: #123;
+  }
+
+  /* ---------- 双栏布局 ---------- */
+  .app {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 18px;
+    width: 100%;
+    max-width: 1000px;
+    align-items: start;
+  }
+
+  .panel {
+    background-color: rgba(224, 247, 250, .93);
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, .12);
+    padding: 20px;
+  }
+
+  .title {
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #0d47a1;
+  }
+
+  .sub {
+    font-size: 12px;
+    color: #4a7080;
+    margin: 0 0 12px;
+    line-height: 1.6;
+  }
+
+  .toplinks {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+  .toplinks a { color: #0d47a1; text-decoration: none; border-bottom: 1px dashed #4fc3f7; }
+  .toplinks a:hover { color: #1565c0; border-bottom-style: solid; }
+
+  /* ---------- 计算器（保留原样） ---------- */
+  #display {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 10px;
+    text-align: right;
+    font-size: 18px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    background: #fff;
+    color: #123;
+  }
+
+  .buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+
+  button {
+    padding: 15px;
+    font-size: 18px;
+    cursor: pointer;
+    border: none;
+    border-radius: 3px;
+    background-color: #b2ebf2;
+    color: #123;
+    transition: background-color .3s;
+    font-family: inherit;
+  }
+  button:hover { background-color: #80deea; }
+  button:active { transform: translateY(1px); }
+  .operator { background-color: #64b5f6; color: #fff; }
+  .operator:hover { background-color: #4fc3f7; }
+  .eq { background-color: #1565c0; color: #fff; font-weight: bold; }
+  .eq:hover { background-color: #0d47a1; }
+
+  .hint {
+    margin: 12px 0 0;
+    font-size: 12px;
+    color: #4a7080;
+    line-height: 1.7;
+    border-top: 1px dashed #9fd7e0;
+    padding-top: 10px;
+  }
+  .hint b { color: #0d47a1; }
+
+  /* ---------- 论证台 ---------- */
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .row input[type="text"] {
+    flex: 1 1 200px;
+    min-width: 0;
+    padding: 11px 12px;
+    font-size: 16px;
+    border: 1px solid #b6dfe6;
+    border-radius: 3px;
+    background: #fff;
+    color: #123;
+    outline: none;
+    font-family: Consolas, Monaco, "Microsoft YaHei", monospace;
+  }
+  .row input[type="text"]:focus { border-color: #4fc3f7; box-shadow: 0 0 0 3px rgba(79,195,247,.18); }
+
+  .row .btn { padding: 11px 16px; font-size: 14px; background: #1565c0; color: #fff; }
+  .row .btn:hover { background: #0d47a1; }
+  .row .btn.plain { background: #b2ebf2; color: #0d47a1; }
+  .row .btn.plain:hover { background: #80deea; }
+
+  .chips {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: #4a7080;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .chips button {
+    padding: 4px 10px;
+    font-size: 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.8);
+    color: #0d47a1;
+    border: 1px solid #b6dfe6;
+  }
+  .chips button:hover { background: #e0f7fa; }
+
+  .err {
+    display: none;
+    margin-top: 10px;
+    padding: 8px 12px;
+    border-radius: 3px;
+    background: #fff1f1;
+    color: #c62828;
+    font-size: 13px;
+  }
+  .err.on { display: block; }
+
+  .stage {
+    display: none;
+    margin-top: 12px;
+    padding: 14px 14px 10px;
+    border: 1px dashed #7fd0dd;
+    border-radius: 4px;
+    background: rgba(255,255,255,.72);
+    position: relative;
+  }
+  .stage.on { display: block; }
+
+  .stage-top { display: flex; align-items: center; gap: 14px; }
+
+  .big9 {
+    font-size: 66px;
+    line-height: 1;
+    font-weight: bold;
+    color: #1565c0;
+    text-shadow: 0 6px 16px rgba(21,101,192,.25);
+    transform: scale(.7);
+    opacity: 0;
+    flex: 0 0 auto;
+  }
+  .big9.on { animation: slam .5s cubic-bezier(.2,1.6,.4,1) forwards; }
+  @keyframes slam {
+    0% { transform: scale(.7) rotate(-10deg); opacity: 0; }
+    60% { transform: scale(1.1) rotate(3deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+  }
+
+  .concl { font-size: 13px; color: #2b4a5c; line-height: 1.75; }
+  .concl b { color: #0d47a1; }
+
+  .stamp {
+    position: absolute;
+    right: 10px;
+    top: 8px;
+    padding: 3px 8px;
+    border: 2px solid #e03c3c;
+    border-radius: 5px;
+    color: #e03c3c;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transform: rotate(-13deg);
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .stamp.on { opacity: .9; }
+
+  .stats {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    color: #4a7080;
+    margin-top: 6px;
+  }
+  .stats b { color: #1565c0; font-size: 13px; }
+
+  .steps {
+    list-style: none;
+    counter-reset: s;
+    margin: 12px 0 0;
+    padding: 0;
+    max-height: 216px;
+    overflow-y: auto;
+  }
+  .steps li {
+    counter-increment: s;
+    position: relative;
+    padding: 7px 10px 7px 34px;
+    margin-bottom: 6px;
+    background: rgba(255,255,255,.85);
+    border-left: 3px solid #64b5f6;
+    border-radius: 3px;
+    font-size: 13px;
+    line-height: 1.7;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: .22s;
+    word-break: break-all;
+  }
+  .steps li::before {
+    content: counter(s);
+    position: absolute;
+    left: 8px;
+    top: 7px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #1565c0;
+    color: #fff;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .steps li.on { opacity: 1; transform: none; }
+  .steps li.ok { background: #eaffef; border-left-color: #12a012; }
+  .steps li.ok::before { content: "⑨"; background: #12a012; }
+  .num { font-family: Consolas, Monaco, monospace; color: #0d3b66; }
+  .dim { color: #6b8b98; }
+
+  .actions { display: none; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .actions.on { display: flex; }
+  .actions button { padding: 8px 14px; font-size: 13px; background: #b2ebf2; color: #0d47a1; }
+  .actions button:hover { background: #80deea; }
+
+  .history { margin-top: 14px; border-top: 1px dashed #9fd7e0; padding-top: 10px; }
+  .history h4 { margin: 0 0 8px; font-size: 12px; color: #4a7080; font-weight: normal; }
+  .hlist { display: flex; gap: 6px; flex-wrap: wrap; }
+  .hlist button {
+    font-family: Consolas, Monaco, monospace;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.8);
+    color: #0d47a1;
+    border: 1px solid #b6dfe6;
+  }
+  .hlist .empty { font-size: 12px; color: #7fa2b0; }
+
+  .spark {
+    position: fixed;
+    pointer-events: none;
+    color: #1565c0;
+    font-weight: bold;
+    z-index: 60;
+    animation: fly 1.2s ease-out forwards;
+  }
+  @keyframes fly {
+    0% { transform: translate(0,0) scale(.6); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(1.3); opacity: 0; }
+  }
+
+
+  /* ---------- 原理 ---------- */
+  .about { margin-top: 0; grid-column: 1 / -1; padding: 0; }
+  .about > summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 16px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #0d47a1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .about > summary::-webkit-details-marker { display: none; }
+  .about > summary::before {
+    content: "▸";
+    color: #64b5f6;
+    font-size: 12px;
+    transition: transform .2s;
+  }
+  .about[open] > summary::before { transform: rotate(90deg); }
+  .about > summary .tagm {
+    font-weight: normal;
+    font-size: 11px;
+    color: #4a7080;
+    background: rgba(255,255,255,.8);
+    border: 1px solid #b6dfe6;
+    border-radius: 999px;
+    padding: 1px 8px;
+  }
+  .about .inner { padding: 0 22px 20px; font-size: 13px; line-height: 1.9; color: #23475a; }
+  .about .inner p { margin: 0 0 10px; }
+  .about .inner b { color: #0d47a1; }
+  .about .inner ul { margin: 0 0 10px; padding-left: 20px; }
+  .about .inner li { margin-bottom: 4px; }
+  .about code {
+    background: rgba(255,255,255,.85);
+    border: 1px solid #cfe8ee;
+    border-radius: 3px;
+    padding: 0 5px;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 12px;
+    color: #0d3b66;
+  }
+  .about .formula {
+    background: rgba(255,255,255,.8);
+    border-left: 3px solid #64b5f6;
+    border-radius: 3px;
+    padding: 8px 12px;
+    margin: 0 0 10px;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 13px;
+    color: #0d3b66;
+    word-break: break-all;
+  }
+  .about .note { font-size: 12px; color: #6b8b98; }
+
+  /* ---------- 窄屏 ---------- */
+  @media (max-width: 780px) {
+    body { padding: 18px 12px 30px; }
+    .app { grid-template-columns: 1fr; gap: 14px; }
+    .panel { max-width: 360px; margin: 0 auto; padding: 16px; }
+    .panel.arguer { max-width: 100%; }
+    .big9 { font-size: 54px; }
+    .steps { max-height: none; }
+    .stamp { position: static; display: inline-block; transform: rotate(-6deg); margin: 0 0 8px; }
+    .about { max-width: 100%; }
+    .about .inner { padding: 0 16px 16px; }
+    .about > summary { padding: 14px 16px; font-size: 14px; }
+    .row input[type="text"] { flex: 1 1 100%; }
+    .row .btn { flex: 1 1 0; padding: 11px 8px; font-size: 13px; white-space: nowrap; }
+  }
+</style>
 </head>
 <body>
-    <div class="calculator">
-        <div class="title">琪露诺计算器</div>
-        <a target="_blank" rel="noopener noreferrer" href="https://wyppony.github.io/lovebaka/">大本营</a>
-        <input type="text" id="display" disabled>
-        <div class="buttons">
-            <button onclick="appendNumber('7')">7</button>
-            <button onclick="appendNumber('8')">8</button>
-            <button onclick="appendNumber('9')">9</button>
-            <button class="operator" onclick="setOperation('+')">+</button>
-            
-            <button onclick="appendNumber('4')">4</button>
-            <button onclick="appendNumber('5')">5</button>
-            <button onclick="appendNumber('6')">6</button>
-            <button class="operator" onclick="setOperation('-')">-</button>
-            
-            <button onclick="appendNumber('1')">1</button>
-            <button onclick="appendNumber('2')">2</button>
-            <button onclick="appendNumber('3')">3</button>
-            <button class="operator" onclick="setOperation('*')">*</button>
-            
-            <button onclick="clearDisplay()">C</button>
-            <button onclick="appendNumber('0')">0</button>
-            <button onclick="calculateResult()">=</button>
-            <button class="operator" onclick="setOperation('/')">/</button>
-        </div>
+
+<div class="app">
+
+  <!-- ========== 左：计算器 ========== -->
+  <section class="panel calculator">
+    <div class="title">琪露诺计算器</div>
+    <div class="toplinks">
+      <a target="_blank" rel="noopener noreferrer" href="https://wyppony.github.io/lovebaka/">大本营</a>
+      <a href="tool-box.html">工具箱</a>
     </div>
 
-    <audio id="bakaSound" src="baka.mp3"></audio>
+    <input type="text" id="display" disabled>
 
-    <script>
-        let currentInput = '';
-        let operation = null;
+    <div class="buttons">
+      <button onclick="appendNumber('7')">7</button>
+      <button onclick="appendNumber('8')">8</button>
+      <button onclick="appendNumber('9')">9</button>
+      <button class="operator" onclick="setOperation('+')">+</button>
 
-        function appendNumber(number) {
-            currentInput += number;
-            document.getElementById('display').value = currentInput;
-        }
+      <button onclick="appendNumber('4')">4</button>
+      <button onclick="appendNumber('5')">5</button>
+      <button onclick="appendNumber('6')">6</button>
+      <button class="operator" onclick="setOperation('-')">-</button>
 
-        function setOperation(op) {
-            operation = op;
-            currentInput = '';
-        }
+      <button onclick="appendNumber('1')">1</button>
+      <button onclick="appendNumber('2')">2</button>
+      <button onclick="appendNumber('3')">3</button>
+      <button class="operator" onclick="setOperation('*')">*</button>
 
-        function clearDisplay() {
-            currentInput = '';
-            operation = null;
-            document.getElementById('display').value = '';
-        }
+      <button onclick="clearDisplay()">C</button>
+      <button onclick="appendNumber('0')">0</button>
+      <button class="eq" onclick="calculateResult()">=</button>
+      <button class="operator" onclick="setOperation('/')">/</button>
+    </div>
 
-        function calculateResult() {
-            // Always return 9 regardless of input and operation
-            document.getElementById('display').value = '⑨';
-            playBakaSound();
-        }
+    <p class="hint">按 <b>=</b> 永远得 <b>⑨</b>，同时把这个数送进右边的论证台，让它自己解释一遍为什么。</p>
+  </section>
 
-        function playBakaSound() {
-            const audio = document.getElementById('bakaSound');
-            audio.currentTime = 0; // Rewind to the start of the sound
-            audio.play().catch(error => {
-                console.error("Error playing sound:", error);
-            });
-        }
-    </script>
+  <!-- ========== 右：论证台 ========== -->
+  <section class="panel arguer">
+    <div class="title">数字⑨化论证台</div>
+    <p class="sub">用「⑨折叠定理」：任意整数 × ⑨，各位数字反复相加，最后必停在 ⑨。
+      <a href="#about" id="showAbout" style="color:#0d47a1">原理 ↓</a></p>
+
+    <div class="row">
+      <input type="text" id="num" inputmode="decimal" autocomplete="off"
+             placeholder="任意数字，比如 114514、-3.14、0">
+      <button class="btn" id="go">开始论证</button>
+      <button class="btn plain" id="rnd">随机</button>
+    </div>
+
+    <div class="chips">
+      <span>快试：</span>
+      <button data-n="114514">114514</button>
+      <button data-n="2027">2027</button>
+      <button data-n="1919810">1919810</button>
+      <button data-n="3.1415926">3.1415926</button>
+      <button data-n="0">0</button>
+    </div>
+
+    <div class="err" id="err"></div>
+
+    <div class="stage" id="stage">
+      <div class="stamp" id="stamp">论证成功</div>
+      <div class="stage-top">
+        <div class="big9" id="big9">⑨</div>
+        <div>
+          <div class="concl" id="concl"></div>
+          <div class="stats" id="stat"></div>
+        </div>
+      </div>
+    </div>
+
+    <ol class="steps" id="steps"></ol>
+
+    <div class="actions" id="actions">
+      <button id="copy">复制论证过程</button>
+      <button id="again">再论证一次</button>
+    </div>
+
+    <div class="history">
+      <h4>论证档案（只存本机，最多 12 条）</h4>
+      <div class="hlist" id="hlist"></div>
+    </div>
+  </section>
+
+  <!-- ========== 原理 ========== -->
+  <details class="panel about" id="about">
+    <summary>这套论证的原理 <span class="tagm">不是瞎编的</span></summary>
+    <div class="inner">
+      <p><b>⑨折叠定理：</b>任意一个整数乘以 9，把结果的各位数字反复相加，最后一定停在 9。</p>
+
+      <p><b>为什么一定会停在 9？</b>因为“一个数除以 9 的余数”和“它各位数字之和除以 9 的余数”永远相等。
+      这一步可以写成：</p>
+      <div class="formula">n ≡ 各位数字之和 (mod 9)</div>
+      <p>所以把数字折叠（求和）不会改变它除以 9 的余数。而 n × 9 的余数是 0，折叠多少次都还是 0，
+      也就是始终是 9 的倍数。每折叠一次位数就减少，位数有限，降到只剩一位时，唯一能被 9 整除的一位数只有 9。
+      这就是“必停在 ⑨”的来历，数学上这个最终值叫<b>数字根</b>。</p>
+
+      <p><b>拿 114514 走一遍：</b></p>
+      <div class="formula">114514 × 9 = 1,030,626<br>
+      1+0+3+0+6+2+6 = 18<br>
+      1+8 = 9 → ⑨</div>
+
+      <p><b>特殊情况怎么处理：</b></p>
+      <ul>
+        <li><b>本来就是 9 的倍数</b>（如 2027 的邻居 2025）：跳过乘法直接折叠，页面标“天生带⑨”。</li>
+        <li><b>小数</b>：先按小数点拉成整数，<code>3.14 → 314</code>。位数被放大 10 倍，余数性质不变。</li>
+        <li><b>负数</b>：取绝对值再折叠。负号只是方向，⑨ 不分正负。</li>
+        <li><b>0</b>：0 × 9 永远是 0，折叠不动，定理在这里失效。页面不硬算，改用 <code>0 = ⑨ − ⑨</code>
+            的说法：它由两个 ⑨ 相消而来。这是全页唯一“讲不通”的数，也是它唯一诚实的地方。</li>
+      </ul>
+
+      <p><b>还要说清楚一点：</b>本页证明的是“任何整数都能被折叠到 9 这个数字根”，
+      不是“任何整数都等于 9”。换句话说，任何一个数都能被 ⑨ 吸收，但吸收过程会把它改小——
+      这正是它作为玩笑成立、作为数学不撒谎的原因。</p>
+
+      <p class="note">实现细节：大数走 BigInt，80 位以内不失精度；超过 40 位时步骤里做折中显示，复制出来的文本仍是完整数字。
+      折叠次数上限 40 次，正常数字两三次就到 ⑨，这个上限只是防止意外死循环。</p>
+    </div>
+  </details>
+
+</div>
+
+<audio id="bakaSound" src="baka.mp3" preload="none"></audio>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (s) { return document.querySelector(s); };
+  var HIS_KEY = 'lovebaka_baka9_history_v1';
+  var MAX_DIGITS = 80;
+
+  /* ================= 计算器 ================= */
+  var currentInput = '';
+  var operation = null;
+
+  function appendNumber(number) {
+    currentInput += number;
+    $('#display').value = currentInput;
+  }
+
+  function setOperation(op) {
+    operation = op;
+    currentInput = '';
+  }
+
+  function clearDisplay() {
+    currentInput = '';
+    operation = null;
+    $('#display').value = '';
+  }
+
+  function calculateResult() {
+    var raw = currentInput || $('#display').value.replace(/[^0-9.\-]/g, '') || '0';
+    // 无论输入什么，计算器永远等于 ⑨
+    $('#display').value = '⑨';
+    playBaka();
+
+    // 顺手把原始数字送去论证台
+    $('#num').value = raw;
+    runArgument(raw, false);
+    currentInput = '';
+    if (window.innerWidth <= 780) {
+      $('#num').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  /* ================= 声音 ================= */
+  var audio = $('#bakaSound');
+  var audioBroken = false;
+  if (audio) audio.addEventListener('error', function () { audioBroken = true; });
+
+  function beep() {
+    // 没有 baka.mp3 时的替身：两声短促的“哔—哔—”
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      var ctx = new AC();
+      [0, 0.16].forEach(function (t, i) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'square';
+        o.frequency.value = i ? 660 : 440;
+        g.gain.value = 0.05;
+        o.connect(g);
+        g.connect(ctx.destination);
+        o.start(ctx.currentTime + t);
+        o.stop(ctx.currentTime + t + 0.1);
+      });
+      setTimeout(function () { ctx.close(); }, 700);
+    } catch (e) {}
+  }
+
+  function playBaka() {
+    if (!audio || audioBroken) { beep(); return; }
+    try {
+      audio.currentTime = 0;
+      var p = audio.play();
+      if (p && p.catch) p.catch(beep);
+    } catch (e) { beep(); }
+  }
+
+  /* ================= 数字解析 ================= */
+  function group(str) {
+    return String(str).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function shortNum(str) {
+    var s = String(str);
+    if (s.length <= 40) return group(s);
+    return group(s.slice(0, 20)) + ' … ' + group(s.slice(-10)) + '（共 ' + s.length + ' 位）';
+  }
+
+  function parseInput(raw) {
+    var s = String(raw == null ? '' : raw).trim().replace(/[\s,，_']/g, '');
+    if (!s) throw new Error('先输入一个数字，⑨ 等着呢。');
+    if (s.length > MAX_DIGITS) throw new Error('太长啦，最多 ' + MAX_DIGITS + ' 个字符。');
+
+    var neg = false;
+    if (s.charAt(0) === '-') { neg = true; s = s.slice(1); }
+    if (!/^\d*\.?\d*$/.test(s) || s === '' || s === '.') {
+      throw new Error('这看起来不像数字，⑨ 不认。');
+    }
+
+    var parts = s.split('.');
+    var ip = parts[0] || '0';
+    var fp = parts[1] || '';
+    if (fp.length > 12) throw new Error('小数位太多，⑨ 数不过来（最多 12 位）。');
+
+    ip = ip.replace(/^0+(?=\d)/, '') || '0';
+    var digits = ip + fp;
+    if (digits.length > MAX_DIGITS) throw new Error('太长啦，最多 ' + MAX_DIGITS + ' 位。');
+
+    return {
+      n: BigInt(digits),
+      neg: neg,
+      scale: fp.length,
+      text: s,
+      display: (neg ? '-' : '') + s
+    };
+  }
+
+  function digitSum(n) {
+    var s = n.toString(), sum = 0n;
+    for (var i = 0; i < s.length; i++) sum += BigInt(s.charAt(i));
+    return sum;
+  }
+
+  /* ================= 论证主体 ================= */
+  function buildArgument(input) {
+    var p = parseInput(input);
+    var steps = [];
+    var n = p.n;
+    var origDigits = n.toString().replace(/^0+/, '').length || 1;
+
+    steps.push('收到数字 <span class="num">' + p.display + '</span>，开始 ⑨ 化。');
+
+    if (p.neg) {
+      steps.push('负号只表示立场，<span class="dim">⑨ 不分正负</span>，先取绝对值 <span class="num">' + p.text + '</span>。');
+    }
+    if (p.scale > 0) {
+      steps.push('小数点只是视觉误差：把 <span class="num">' + p.text + '</span> 拉成整数 <span class="num">' + p.n + '</span>。');
+    }
+
+    if (n === 0n) {
+      steps.push('0 × ⑨ = 0，折叠来折叠去还是 0，它拒绝变化。');
+      steps.push('不过 0 可以写成 <span class="num">⑨ − ⑨</span>：它由两个 ⑨ 相消而来。');
+      steps.push(['结论：0 是 ⑨ 的产物，<b>论证成功</b>。', true]);
+      return {
+        steps: steps,
+        concl: '0 = ⑨ − ⑨，所以它也算被 ⑨ 化过。',
+        folds: 0,
+        digits: origDigits
+      };
+    }
+
+    var work = n;
+    if (n % 9n === 0n) {
+      steps.push('这个数<span class="dim">天生带⑨</span>（是 9 的倍数），不用乘，直接折叠。');
+    } else {
+      work = n * 9n;
+      steps.push('乘以 ⑨：<span class="num">' + shortNum(n.toString()) + '</span> × 9 = <span class="num">' + shortNum(work.toString()) + '</span>');
+    }
+
+    var folds = 0, guard = 0;
+    while (work > 9n && guard++ < 40) {
+      var next = digitSum(work);
+      folds++;
+      steps.push('折叠：各位相加 = <span class="num">' + shortNum(next.toString()) + '</span>');
+      if (next === work) break;
+      work = next;
+    }
+
+    if (work === 9n) {
+      steps.push(['只剩一位，而且正好是 <b>9</b> —— ⑨ 出现了，<b>论证成功</b>。', true]);
+    } else {
+      steps.push(['折叠到 ' + work + '，⑨ 说这个数太笨了，强行算作 <b>⑨</b>。', true]);
+    }
+
+    return {
+      steps: steps,
+      concl: folds === 0
+        ? p.display + ' 本来就是 ⑨ 的倍数，<b>天生带⑨</b>，一次都不用折。'
+        : p.display + ' 经 ' + folds + ' 次折叠抵达 ⑨，<b>论证成功</b>。',
+      folds: folds,
+      digits: origDigits
+    };
+  }
+
+  /* ================= 效果 ================= */
+  function sparks() {
+    var cx = Math.min(window.innerWidth, 1000) / 2;
+    var cy = window.innerHeight / 2;
+    for (var i = 0; i < 12; i++) {
+      var el = document.createElement('span');
+      el.className = 'spark';
+      el.textContent = '⑨';
+      el.style.left = cx + 'px';
+      el.style.top = cy + 'px';
+      el.style.fontSize = (13 + Math.random() * 20) + 'px';
+      el.style.setProperty('--dx', (Math.random() * 380 - 190) + 'px');
+      el.style.setProperty('--dy', (-100 - Math.random() * 240) + 'px');
+      el.style.animationDelay = (Math.random() * 0.15) + 's';
+      document.body.appendChild(el);
+      (function (node) { setTimeout(function () { node.remove(); }, 1500); })(el);
+    }
+  }
+
+  /* ================= 渲染 ================= */
+  var timer = [];
+
+  function showErr(msg) {
+    var box = $('#err');
+    box.textContent = msg;
+    box.classList.add('on');
+  }
+
+  function runArgument(raw, playSound) {
+    $('#err').classList.remove('on');
+
+    var result;
+    try {
+      result = buildArgument(raw);
+    } catch (e) {
+      showErr(e.message);
+      timer.forEach(clearTimeout);
+      $('#stage').classList.remove('on');
+      $('#steps').innerHTML = '';
+      $('#actions').classList.remove('on');
+      return;
+    }
+
+    timer.forEach(clearTimeout);
+    timer = [];
+
+    var stage = $('#stage'), big9 = $('#big9'), stamp = $('#stamp');
+    var concl = $('#concl'), stat = $('#stat'), steps = $('#steps'), actions = $('#actions');
+
+    stage.classList.add('on');
+    big9.classList.remove('on');
+    stamp.classList.remove('on');
+    concl.innerHTML = '';
+    stat.innerHTML = '';
+    steps.innerHTML = '';
+    actions.classList.remove('on');
+
+    var items = [];
+    result.steps.forEach(function (s) {
+      var txt = typeof s === 'string' ? s : s[0];
+      var ok = typeof s === 'string' ? false : !!s[1];
+      var li = document.createElement('li');
+      li.innerHTML = txt;
+      if (ok) li.classList.add('ok');
+      steps.appendChild(li);
+      items.push(li);
+    });
+
+    var delay = 0;
+    var stepMs = Math.max(150, Math.min(400, 1300 / items.length));
+    items.forEach(function (li) {
+      delay += stepMs;
+      timer.push(setTimeout(function () { li.classList.add('on'); }, delay));
+    });
+
+    timer.push(setTimeout(function () {
+      big9.classList.add('on');
+      stamp.classList.add('on');
+      concl.innerHTML = result.concl;
+      stat.innerHTML =
+        '<span>折叠次数 <b>' + result.folds + '</b></span>' +
+        '<span>原始位数 <b>' + result.digits + '</b></span>' +
+        '<span>⑨化结果 <b>⑨</b></span>';
+      actions.classList.add('on');
+      if (playSound) playBaka();
+      sparks();
+      saveHistory(raw, result);
+    }, delay + 350));
+  }
+
+  /* ================= 历史 ================= */
+  function loadHistory() {
+    try { return JSON.parse(localStorage.getItem(HIS_KEY) || '[]') || []; }
+    catch (e) { return []; }
+  }
+
+  function saveHistory(raw, result) {
+    var arr = loadHistory().filter(function (x) { return x.v !== String(raw); });
+    arr.unshift({ v: String(raw), folds: result.folds, t: Date.now() });
+    try { localStorage.setItem(HIS_KEY, JSON.stringify(arr.slice(0, 12))); } catch (e) {}
+    renderHistory();
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function renderHistory() {
+    var arr = loadHistory(), box = $('#hlist');
+    if (!arr.length) { box.innerHTML = '<span class="empty">还没有记录，先论证一个试试。</span>'; return; }
+    box.innerHTML = arr.map(function (x, i) {
+      var label = x.v.length > 18 ? x.v.slice(0, 16) + '…' : x.v;
+      return '<button data-h="' + i + '" title="' + escapeHtml(x.v) + '">' + escapeHtml(label) + '</button>';
+    }).join('');
+  }
+
+  /* ================= 复制 ================= */
+  function plainText(raw) {
+    var r;
+    try { r = buildArgument(raw); } catch (e) { return ''; }
+    var lines = ['【笨蛋数字论证器】输入：' + raw, ''];
+    r.steps.forEach(function (s, i) {
+      var txt = typeof s === 'string' ? s : s[0];
+      lines.push((i + 1) + '. ' + txt.replace(/<[^>]+>/g, ''));
+    });
+    lines.push('', '结论：' + r.concl.replace(/<[^>]+>/g, ''), '', '—— 来自爱⑨之家 · 琪露诺计算器');
+    return lines.join('\n');
+  }
+
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  /* ================= 事件 ================= */
+  $('#go').addEventListener('click', function () { runArgument($('#num').value, true); });
+
+  $('#num').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); runArgument(this.value, true); }
+  });
+
+  $('#rnd').addEventListener('click', function () {
+    var cap = [999999, 9999999, 99999999];
+    var v = String(Math.floor(Math.random() * cap[Math.floor(Math.random() * cap.length)]));
+    $('#num').value = v;
+    runArgument(v, true);
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.chips button'), function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-n');
+      $('#num').value = v;
+      runArgument(v, true);
+    });
+  });
+
+  $('#hlist').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    var item = loadHistory()[Number(b.getAttribute('data-h'))];
+    if (!item) return;
+    $('#num').value = item.v;
+    runArgument(item.v, true);
+  });
+
+  $('#copy').addEventListener('click', function () {
+    var txt = plainText($('#num').value);
+    if (!txt) return;
+    var btn = this;
+    var done = function () {
+      btn.textContent = '已复制 ✓';
+      setTimeout(function () { btn.textContent = '复制论证过程'; }, 1600);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(txt).then(done).catch(function () { fallbackCopy(txt, done); });
+    } else {
+      fallbackCopy(txt, done);
+    }
+  });
+
+  $('#again').addEventListener('click', function () {
+    $('#num').focus();
+    $('#num').select();
+  });
+
+  /* ================= 初始化 ================= */
+  renderHistory();
+
+  var q = new URLSearchParams(location.search);
+  if (q.get('n')) {
+    $('#num').value = q.get('n');
+    setTimeout(function () { runArgument(q.get('n'), false); }, 250);
+  }
+
+  var showAbout = document.getElementById('showAbout');
+  if (showAbout) {
+    showAbout.addEventListener('click', function (e) {
+      e.preventDefault();
+      var box = document.getElementById('about');
+      box.open = true;
+      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  // 计算器按钮用的是内联 onclick，需要暴露到全局
+  window.appendNumber = appendNumber;
+  window.setOperation = setOperation;
+  window.clearDisplay = clearDisplay;
+  window.calculateResult = calculateResult;
+})();
+</script>
 </body>
 </html>
