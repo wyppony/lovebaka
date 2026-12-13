@@ -1,0 +1,1491 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>音乐白嫖器 · 爱⑨之家工具箱</title>
+<style>
+  :root{
+    --face:#c0c0c0; --face2:#d4d0c8; --light:#fff; --shadow:#808080; --dark:#000;
+    --navy:#000080; --blue:#1084d0; --ink:#000080;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:#add8e6;
+    font:13px/1.6 "MS Sans Serif",Tahoma,"PingFang SC","Microsoft YaHei",SimSun,sans-serif;
+    color:#000; padding:0 12px 46px; min-height:100vh;
+  }
+  /* ---------- 站内顶栏 ---------- */
+  .top-bar{
+    width:calc(100% + 24px); margin-left:-12px; margin-bottom:20px;
+    background:rgba(255,255,255,.95); backdrop-filter:blur(8px);
+    border-bottom:2px solid #61a5ff; box-shadow:0 2px 10px rgba(0,0,0,.1);
+    position:sticky; top:0; z-index:999; padding:12px 0;
+    font-family:"Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  }
+  .top-container{
+    width:92%; max-width:1200px; margin:0 auto; display:flex; align-items:center;
+    justify-content:space-between; gap:14px; flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:center; gap:10px; min-width:0}
+  .logo9{
+    width:36px; height:36px; flex:0 0 auto; border-radius:50%;
+    background:linear-gradient(160deg,#61a5ff,#2d5aff); color:#fff;
+    font-weight:bold; font-size:19px; line-height:36px; text-align:center;
+    box-shadow:0 2px 6px rgba(45,90,255,.35);
+  }
+  .brand .ttl{font-size:22px; font-weight:bold; color:#2d5aff; white-space:nowrap}
+  .brand .sub{font-size:12px; color:#7d93ad; white-space:nowrap}
+  .top-actions{display:flex; align-items:center; gap:10px; flex:0 0 auto}
+  .top-actions a{
+    padding:7px 14px; background:#61a5ff; color:#fff; border-radius:8px;
+    font-size:13px; text-decoration:none; white-space:nowrap; transition:background .3s;
+  }
+  .top-actions a:hover{background:#2d5aff}
+  .top-actions a.ghost{background:#fff; color:#2d5aff; border:1px solid #61a5ff}
+  .top-actions a.ghost:hover{background:#f5f9ff}
+
+  .win{
+    width:min(1060px,100%); margin:0 auto; background:var(--face); padding:3px;
+    border:2px solid; border-color:var(--light) var(--dark) var(--dark) var(--light);
+    box-shadow:4px 4px 0 rgba(0,0,0,.35);
+  }
+  /* ---------- 标题栏 ---------- */
+  .titlebar{
+    display:flex; align-items:center; gap:6px; height:26px; padding:0 4px;
+    background:linear-gradient(90deg,var(--navy),var(--blue)); color:#fff; font-weight:bold;
+    font-size:12px; letter-spacing:.3px; user-select:none;
+  }
+  .titlebar .t{overflow:hidden; white-space:nowrap; text-overflow:ellipsis}
+  .tbtns{margin-left:auto; display:flex; gap:2px}
+  .tbtn{
+    width:19px; height:16px; display:flex; align-items:center; justify-content:center;
+    background:var(--face); color:#000; font-size:11px; font-weight:bold; line-height:1;
+    border:1px solid; border-color:var(--light) var(--dark) var(--dark) var(--light);
+  }
+  /* ---------- 信息条 ---------- */
+  .infobar{
+    display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center;
+    padding:6px 8px; font-size:12px; color:#000; border-bottom:1px solid var(--shadow);
+    background:var(--face2);
+  }
+  .chip{
+    display:inline-flex; align-items:center; gap:5px; cursor:pointer;
+    padding:1px 7px; background:var(--face); font-size:11px;
+    border:1px solid; border-color:var(--light) var(--dark) var(--dark) var(--light);
+  }
+  .chip:active{border-color:var(--dark) var(--light) var(--light) var(--dark)}
+  .chip.on{border-color:var(--dark) var(--light) var(--light) var(--dark); background:#fff}
+  .hdot{width:7px; height:7px; border-radius:50%; background:#9a9a9a; flex:0 0 auto}
+  .hdot.ok{background:#12a012}
+  .hdot.fail{background:#c00000}
+  .hdot.cool{background:#e0a000}
+  /* ---------- 主体 ---------- */
+  .body{padding:10px 10px 0}
+  .tabs{display:flex; gap:0; margin:2px 0 10px; border-bottom:1px solid var(--shadow); padding-left:2px}
+  .tab{
+    position:relative; padding:5px 16px 4px; background:var(--face); cursor:pointer;
+    border:1px solid; border-color:var(--light) var(--dark) transparent var(--light);
+    border-bottom:none; margin-bottom:-1px; border-radius:3px 3px 0 0; font-size:12px;
+  }
+  .tab.on{background:var(--face2); font-weight:bold; padding-bottom:6px; margin-bottom:-1px; z-index:2}
+  .searchrow{display:flex; gap:8px; flex-wrap:wrap}
+  .searchrow input[type=text]{
+    flex:1 1 240px; min-width:0; background:#fff; color:#000; font:inherit; padding:6px 8px;
+    border:2px solid; border-color:var(--shadow) var(--light) var(--light) var(--shadow); outline:none;
+  }
+  .searchrow input[type=text]:focus{background:#ffffe0}
+  button{
+    background:var(--face); color:#000; font:inherit; font-size:12px; padding:5px 13px; cursor:pointer;
+    border:2px solid; border-color:var(--light) var(--dark) var(--dark) var(--light);
+    min-height:28px;
+  }
+  button:active{border-color:var(--dark) var(--light) var(--light) var(--dark); padding:6px 12px 4px 14px}
+  button:disabled{color:var(--shadow); text-shadow:1px 1px 0 #fff; cursor:default}
+  button.primary{font-weight:bold; min-width:92px}
+  fieldset{
+    margin:10px 0 0; padding:8px 10px 10px; border:1px solid var(--shadow);
+    box-shadow:inset 1px 1px 0 #fff; font-size:12px;
+  }
+  legend{padding:0 5px; font-size:12px}
+  .radios{display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:5px 14px}
+  .radios label{min-width:0; overflow:hidden}
+  .radios label{display:flex; align-items:center; gap:5px; cursor:pointer; white-space:nowrap}
+  .radios input{accent-color:#000080; margin:0}
+  .radios label.off{color:var(--shadow); cursor:not-allowed}
+  .qrow{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px; font-size:12px}
+  select{
+    background:#fff; color:#000; font:inherit; font-size:12px; padding:3px 4px;
+    border:2px solid; border-color:var(--shadow) var(--light) var(--light) var(--shadow); outline:none;
+  }
+  /* ---------- 折叠面板 ---------- */
+  .panel{
+    display:none; margin:10px 0 0; padding:10px; background:#fff;
+    border:2px solid; border-color:var(--shadow) var(--light) var(--light) var(--shadow);
+  }
+  .panel.on{display:block}
+  .panel h4{margin:0 0 8px; font-size:12px; color:var(--ink); display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .panel h4 .sp{margin-left:auto; font-weight:normal; color:#666}
+  .hrow{
+    display:grid; grid-template-columns:12px minmax(0,1fr) 64px 66px; gap:8px; align-items:center;
+    font-size:12px; padding:3px 0; border-bottom:1px dashed #ddd;
+  }
+  .hrow:last-child{border-bottom:none}
+  .hrow .st{text-align:right; color:#555}
+  .hrow .ms{text-align:right; color:#888; font-size:11px}
+  .favrow{
+    display:grid; grid-template-columns:1fr auto; gap:8px; align-items:center;
+    padding:5px 0; border-bottom:1px dashed #ddd; font-size:12px;
+  }
+  .favrow:last-child{border-bottom:none}
+  .favrow .fn{font-weight:bold; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .favrow .fa{color:#666; font-size:11px}
+  .favrow .fb{display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end}
+  .favrow .fb button{padding:2px 7px; min-height:22px; font-size:11px}
+  /* ---------- 列表 ---------- */
+  .listwrap{margin:10px 0 0; border:2px solid; border-color:var(--shadow) var(--light) var(--light) var(--shadow); background:#fff}
+  .listhead,.row{
+    display:grid; grid-template-columns:34px 46px minmax(0,1fr) minmax(0,.75fr) 30px 168px;
+    align-items:center; gap:8px; padding:5px 8px;
+  }
+  .listhead{background:var(--face); border-bottom:1px solid var(--shadow); font-size:12px; font-weight:bold; color:#000}
+  .row{border-bottom:1px solid #e6e6e6; font-size:13px}
+  .row:last-child{border-bottom:none}
+  .row:nth-child(odd){background:#fafafa}
+  .row.playing{background:#ffffcc}
+  .row:hover{background:#e8f2ff}
+  .num{color:var(--shadow); font-size:11px; text-align:center}
+  .cover{position:relative; width:38px; height:38px; background:#eee; border:1px solid #bbb; overflow:hidden}
+  .cover .ph{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:16px; color:#aaa}
+  .cover img{position:relative; width:100%; height:100%; object-fit:cover; display:block}
+  .cell{overflow:hidden}
+  .sname{font-weight:bold; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .sartist{color:#555; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .album{color:#555; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .ops{display:flex; gap:4px; justify-content:flex-end; flex-wrap:wrap}
+  .ops button{padding:2px 8px; min-height:24px; font-size:12px}
+  .ops button:active{padding:3px 7px 1px 9px}
+  button.star{
+    background:none; border:none; padding:0; min-height:auto; font-size:15px; line-height:1;
+    color:#c4c4c4; cursor:pointer; box-shadow:none;
+  }
+  button.star:active{padding:0; border:none}
+  button.star.on{color:#e6b800; text-shadow:0 0 3px rgba(230,184,0,.45)}
+  button.star:hover{color:#e6b800}
+  .badge{font-size:10px; padding:0 4px; border:1px solid #c00; color:#c00; border-radius:2px; margin-left:4px; vertical-align:1px}
+  .empty{padding:22px 10px; text-align:center; color:#777; font-size:12px}
+  /* ---------- 播放器 ---------- */
+  .player{
+    margin:12px 0 0; padding:8px; background:var(--face2);
+    border:2px solid; border-color:var(--light) var(--dark) var(--dark) var(--light);
+    position:sticky; bottom:0;
+  }
+  .now{font-size:12px; margin-bottom:6px; display:flex; gap:8px; align-items:center; min-height:18px}
+  .now .nm{font-weight:bold; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .now .tag{font-size:11px; color:#555}
+  audio{width:100%; height:34px; display:block}
+  .linkrow{display:flex; gap:6px; margin-top:8px}
+  .linkrow input{
+    flex:1; min-width:0; background:#fff; color:#333; font:11px/1.4 Consolas,Monaco,monospace;
+    padding:4px 6px; border:2px solid; border-color:var(--shadow) var(--light) var(--light) var(--shadow); outline:none;
+  }
+  /* ---------- 状态栏 ---------- */
+  .statusbar{
+    display:flex; gap:8px; margin-top:8px; padding:3px 6px; font-size:11px; color:#000;
+    border-top:1px solid var(--light); border-bottom:1px solid var(--shadow);
+  }
+  .statusbar .grow{flex:1; overflow:hidden; white-space:nowrap; text-overflow:ellipsis}
+  .statusbar .err{color:#a00000; font-weight:bold}
+  .statusbar .sep{width:1px; background:var(--shadow); border-left:1px solid var(--light)}
+  /* ---------- 说明 ---------- */
+  details.about{margin:12px 0 10px; border:1px solid var(--shadow); background:#fff; box-shadow:inset 1px 1px 0 #fff}
+  details.about summary{cursor:pointer; padding:6px 8px; background:var(--face); font-weight:bold; font-size:12px; list-style:none}
+  details.about summary::-webkit-details-marker{display:none}
+  details.about summary::before{content:"▸ "; color:var(--ink)}
+  details.about[open] summary::before{content:"▾ "}
+  .about .inner{padding:8px 10px 12px; font-size:12px; line-height:1.8; color:#222}
+  .about h4{margin:10px 0 4px; font-size:12px; color:var(--ink)}
+  .about ol,.about ul{margin:4px 0; padding-left:20px}
+  .about code{background:#f0f0f0; padding:1px 3px; border:1px solid #ddd; font-family:Consolas,Monaco,monospace; font-size:11px}
+  .about pre{
+    background:#f7f7f7; border:1px solid #ccc; padding:8px; overflow:auto; font-size:11px; line-height:1.5;
+    font-family:Consolas,Monaco,monospace; margin:6px 0;
+  }
+  /* ---------- 弹窗 ---------- */
+  .mask{position:fixed; inset:0; background:rgba(0,0,0,.35); display:none; z-index:50; padding:24px 12px; overflow:auto}
+  .mask.on{display:flex; align-items:flex-start; justify-content:center}
+  .dialog{width:min(580px,100%); margin-top:6vh; background:var(--face); padding:3px;
+    border:2px solid; border-color:var(--light) var(--dark) var(--dark) var(--light); box-shadow:3px 3px 0 rgba(0,0,0,.4)}
+  .dialog .body2{padding:12px}
+  .dialog label{display:block; font-size:11px; color:#444; margin:8px 0 3px}
+  .dialog input[type=text]{
+    width:100%; background:#fff; color:#000; font:12px/1.4 Consolas,Monaco,monospace;
+    padding:6px; border:2px solid; border-color:var(--shadow) var(--light) var(--light) var(--shadow); outline:none;
+  }
+  .dialog input[type=text]:focus{background:#ffffe0}
+  .dialog textarea{
+    width:100%; height:56px; resize:vertical; font-family:Consolas,Monaco,monospace; font-size:11px;
+    background:#fff; color:#000; padding:6px; border:2px solid; border-color:var(--shadow) var(--light) var(--light) var(--shadow); outline:none;
+  }
+  .dialog .foot{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap}
+  .dialog p{margin:0 0 8px; font-size:12px}
+  .tip{color:#666; font-size:11px; margin-top:8px !important; line-height:1.7}
+  .lyric{margin-top:8px; max-height:150px; overflow:auto; background:#fff; border:2px solid;
+    border-color:var(--shadow) var(--light) var(--light) var(--shadow); padding:8px; font-size:12px; color:#333;
+    white-space:pre-wrap; display:none}
+  .lyric.on{display:block}
+  @media (max-width:720px){
+    body{padding:0 6px 24px}
+    .top-bar{width:calc(100% + 12px); margin-left:-6px; padding:10px 0}
+    .top-container{width:94%; gap:8px}
+    .logo9{width:30px; height:30px; line-height:30px; font-size:16px}
+    .brand .ttl{font-size:17px}
+    .brand .sub{display:none}
+    .top-actions a{padding:6px 10px; font-size:12px}
+    .searchrow{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+    .searchrow input{grid-column:1 / -1}
+    .searchrow button{width:100%; min-width:0}
+    .listhead,.row{grid-template-columns:20px minmax(0,1fr) 24px 128px; gap:5px; padding:6px}
+    .listhead .album,.row .album,.cover,.cover-h{display:none}
+    .ops{display:grid; grid-template-columns:repeat(3,1fr); gap:2px}
+    .ops button{padding:2px 0; font-size:10.5px; min-height:22px; width:100%}
+    .ops button:active{padding:3px 0 1px}
+    .titlebar .t{font-size:11px}
+    .player{position:static}
+    .now{flex-wrap:wrap}
+    .infobar{font-size:11px; gap:4px 8px}
+    .infobar > span:last-child{display:none}
+    .ops{gap:2px}
+    .row{padding:5px 6px}
+    .hrow{grid-template-columns:12px minmax(0,1fr) 56px 52px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="top-container">
+    <div class="brand">
+      <span class="logo9">⑨</span>
+      <span class="ttl">爱⑨之家工具箱 · 音乐白嫖器</span>
+      <span class="sub">多站合一 / 持久外链</span>
+    </div>
+    <div class="top-actions">
+      <a class="ghost" href="tool-box.html">返回工具箱</a>
+      <a href="https://wyppony.github.io/lovebaka/">返回主页</a>
+    </div>
+  </div>
+</header>
+
+<div class="win">
+  <div class="titlebar">
+    <span>🎵</span>
+    <span class="t">爱⑨之家音乐白嫖器 — 多接口容错 · 持久外链 · 本地歌单</span>
+    <span class="tbtns"><span class="tbtn">_</span><span class="tbtn">□</span><span class="tbtn">×</span></span>
+  </div>
+
+  <div class="infobar">
+    <span class="chip" id="chipHealth" title="查看各接口状态"><span class="hdot" id="dotHealth"></span><span id="healthTxt">接口检测中…</span></span>
+    <span class="chip" id="chipFav"><span>♡</span> 我的歌单 <b id="favCount">0</b></span>
+    <span>音源：网易云 / QQ</span>
+    <span style="margin-left:auto">搜索 → 试听 → 外链 / 下载</span>
+  </div>
+
+  <div class="body">
+
+    <!-- ===== 选项卡 ===== -->
+    <div class="tabs">
+      <div class="tab on" data-tab="name">音乐名称</div>
+      <div class="tab" data-tab="id">音乐 ID</div>
+      <div class="tab" data-tab="link">音乐地址</div>
+    </div>
+
+    <!-- ===== 搜索行 ===== -->
+    <div class="searchrow">
+      <input type="text" id="kw" placeholder="例如：不要说话 陈奕迅（按 / 键聚焦）" autocomplete="off">
+      <button class="primary" id="btnSearch">搜索 ⏎</button>
+      <button id="btnClear">清空</button>
+    </div>
+
+    <!-- ===== 音源 ===== -->
+    <fieldset>
+      <legend>音源 / 音质</legend>
+      <div class="radios" id="sources">
+        <label><input type="radio" name="src" value="netease" checked> 网易云音乐</label>
+        <label><input type="radio" name="src" value="qq"> QQ 音乐 <span style="color:#666;font-size:11px">(部分为试听)</span></label>
+        <label class="off" title="酷狗 / 酷我 / 咪咕目前没有可直连的接口"> <input type="radio" name="src" value="more" disabled> 酷狗 / 酷我 / 咪咕 <span style="color:#aaa;font-size:11px">（暂无接口）</span></label>
+      </div>
+      <div class="qrow">
+        <span>音质：</span>
+        <select id="quality">
+          <option value="128">128 kbps（省流）</option>
+          <option value="320" selected>320 kbps（推荐）</option>
+          <option value="999">无损 FLAC（部分歌曲）</option>
+        </select>
+        <span style="color:#666;font-size:11px">拿不到会自动降到 320 / 128，不会白等</span>
+      </div>
+    </fieldset>
+
+    <!-- ===== 健康面板 ===== -->
+    <div class="panel" id="healthPanel">
+      <h4>接口状态 <span class="sp">「检测全部」会真发一次请求</span></h4>
+      <div id="healthList"></div>
+      <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap; align-items:center">
+        <button id="btnCheck" style="padding:3px 10px; min-height:24px; font-size:11px">检测全部</button>
+        <span style="font-size:11px; color:#666">全挂时换个时间再试，或直接改源码顶部的接口地址</span>
+      </div>
+    </div>
+
+    <!-- ===== 歌单面板 ===== -->
+    <div class="panel" id="favPanel">
+      <h4>我的歌单 <span class="sp">只存在本机浏览器，不跨设备</span></h4>
+      <div id="favList"></div>
+      <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap">
+        <button id="btnExportM3U" style="padding:3px 10px; min-height:24px; font-size:11px">导出 M3U（永久链接）</button>
+        <button id="btnExportJSON" style="padding:3px 10px; min-height:24px; font-size:11px">备份 JSON</button>
+        <button id="btnImportJSON" style="padding:3px 10px; min-height:24px; font-size:11px">导入备份</button>
+        <button id="btnClearFav" style="padding:3px 10px; min-height:24px; font-size:11px">清空</button>
+        <input type="file" id="fileJSON" accept="application/json,.json" style="display:none">
+      </div>
+      <p style="font-size:11px; color:#666; margin:8px 0 0; line-height:1.7">
+        M3U 导出的是 Meting 永久链接，拖进 PotPlayer / VLC / foobar2000 就能播，过几天也还能用。
+      </p>
+    </div>
+
+    <!-- ===== 结果列表 ===== -->
+    <div class="listwrap">
+      <div class="listhead">
+        <div class="num">#</div>
+        <div class="cover-h">封面</div>
+        <div>歌曲 / 歌手</div>
+        <div class="album">专辑</div>
+        <div>♡</div>
+        <div style="text-align:right">操作</div>
+      </div>
+      <div id="list"></div>
+      <div class="empty" id="empty">输入歌名或歌手，点「搜索」开始 —— 也可以在「音乐 ID / 音乐地址」里直接解析</div>
+    </div>
+
+    <!-- ===== 播放器 ===== -->
+    <div class="player">
+      <div class="now">
+        <span class="nm" id="nowName">未在播放</span>
+        <span class="tag" id="nowTag"></span>
+        <button id="btnLyric" style="margin-left:auto;display:none">词</button>
+      </div>
+      <audio id="audio" controls preload="none"></audio>
+      <div class="lyric" id="lyric"></div>
+      <div class="linkrow">
+        <input type="text" id="linkInput" readonly placeholder="解析后这里显示正在播放的直链">
+        <button id="btnCopyLink">复制</button>
+        <button id="btnOpenLink">打开</button>
+      </div>
+    </div>
+
+    <!-- ===== 原理说明 ===== -->
+    <details class="about">
+      <summary>为什么它能活得比别人久？（机制说明）</summary>
+      <div class="inner">
+        <h4>一、普通音乐站的做法与死法</h4>
+        <ol>
+          <li>songe.cc / 66002255 这类站：前端只做界面，后端 <code>api.php?act=musicurl</code> 用会员 Cookie 或解密算法向平台换一条带签名的 CDN 直链。</li>
+          <li>那条 CDN 直链几小时就过期；接口一旦被平台封、被投诉、或作者关服，整站就废了——所以它们经常换域名、换接口。</li>
+        </ol>
+
+        <h4>二、本页的三层容错</h4>
+        <ul>
+          <li><b>接口池 + 自动切换</b>：搜索 2 个来源（VKeys / GD Studio），解析 3 个来源（GD Studio + 两个 Meting 镜像）。某家挂了自动换下一家，连挂两次进 90 秒冷却，冷却中的暂时跳过。</li>
+          <li><b>音质自动降级</b>：要无损拿不到，就自动试 320、再试 128，不会让你盯着"解析失败"干等。</li>
+          <li><b>播放失败自动重试</b>：音频加载报错时，丢弃这家的地址、换一家重新解析，只重试一次，避免死循环。</li>
+        </ul>
+
+        <h4>三、真正"永久"的外链</h4>
+        <p>Meting 镜像返回的不是 CDN 地址，而是一个<b>实时 302 跳转</b>的接口地址：</p>
+        <pre>https://api.injahow.cn/meting/?server=netease&amp;type=url&amp;id=1951069525</pre>
+        <p>每次被访问，它当场向后端要一条新鲜的 CDN 地址再跳过去。所以这条链接不会因为签名过期而失效，可以直接塞进 <code>&lt;audio src&gt;</code>、博客播放器、M3U。</p>
+        <p>镜像①挂了就把域名换成 <code>https://api.qijieya.cn/meting/</code>，外链弹窗两个都给了。</p>
+
+        <h4>四、能"带走"的东西</h4>
+        <ul>
+          <li><b>本地歌单</b>：收藏只存歌曲 ID 和元数据（localStorage），接口全挂也还在，恢复后一键重播。</li>
+          <li><b>M3U 导出</b>：用永久链接生成播放列表，导入本地播放器，脱离本页也能听。</li>
+          <li><b>JSON 备份 / 导入</b>：换浏览器、换设备时把歌单搬过去。</li>
+          <li><b>分享深链</b>：<code>?id=1951069525</code> 打开自动解析，发给同学点开即播。</li>
+        </ul>
+
+        <h4>五、关于 QQ 音源</h4>
+        <p>QQ 走的是 VKeys 的 <code>/v2/music/tencent</code>：搜索用 <code>word</code>，解析用 <code>mid</code>（不是数字 id，写错参数会直接 503，这是个坑）。</p>
+        <ul>
+          <li>能拿到什么取决于曲目：有的给 320k 全长，有的只有 96~128kbps 的低码率版，会员独占的只给 30 秒试听甚至直接返回空。</li>
+          <li>拿到试听或低码率时，播放栏会明确标出来，不会让你以为下到了整首。</li>
+          <li>QQ 的地址带 vkey 签名，几十分钟到几小时就失效，只适合当场播或当场下，别存着当外链。</li>
+        </ul>
+
+        <h4>六、为什么这版不带自建中转</h4>
+        <p>自建中转（Cloudflare Worker / Vercel）确实更抗封，但国内要稳定打开它们的控制台本身就得碰运气。这一版干脆不依赖任何账号，开箱即用：所有请求都直接打公开镜像，镜像挂了就换下一个。</p>
+        <p>哪天想升级，把任意一个镜像域名加到页面顶部常量里就行，代码里已经预留了位置。</p>
+
+              <h4>七、老实说</h4>
+        <p>这些都是第三方公益接口，没有 SLA。真要长期稳定只能自建后端（把 NeteaseCloudMusicApi 丢 Vercel），页面照样放 GitHub Pages。现在这套是"免费方案里把能做的都做了"。</p>
+      </div>
+    </details>
+
+  </div>
+
+  <div class="statusbar">
+    <span class="grow" id="status">就绪</span>
+    <span class="sep"></span>
+    <span id="statusRight">netease · 320k</span>
+  </div>
+</div>
+
+<!-- ===== 外链弹窗 ===== -->
+<div class="mask" id="mask">
+  <div class="dialog">
+    <div class="titlebar">
+      <span class="t">外链地址</span>
+      <span class="tbtns"><span class="tbtn" id="btnCloseDlg" style="cursor:pointer">×</span></span>
+    </div>
+    <div class="body2">
+      <p id="dlgTitle">—</p>
+
+      <div id="permBox">
+        <label>永久外链（推荐，明天还能用 · 实时 302）</label>
+        <textarea id="dlgPerm" readonly></textarea>
+        <div class="foot" style="margin-top:6px">
+          <button id="btnCopyPerm" style="padding:3px 10px; min-height:24px; font-size:11px">复制永久外链</button>
+          <button id="btnCopyPerm2" style="padding:3px 10px; min-height:24px; font-size:11px">复制备用镜像</button>
+        </div>
+      </div>
+
+      <label id="dlgTempLabel">临时直链（CDN 签名，几十分钟到几小时过期）</label>
+      <textarea id="dlgTemp" readonly></textarea>
+
+      <div class="foot">
+        <button id="btnCopyDlg" class="primary">复制临时直链</button>
+        <button id="btnCopyShare">复制分享链接</button>
+        <button id="btnOpenDlg">新窗口打开</button>
+      </div>
+      <p class="tip">永久外链可放进 &lt;audio src&gt;、论坛播放器、M3U；临时直链适合马上用 IDM / 迅雷下载。<br>QQ 的地址带 vkey 签名，通常几十分钟到几小时就失效，只适合当场用。</p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   音乐搜索下载器 · 多接口容错版
+   搜索：VKeys / GD Studio   解析：GD Studio + 2 个 Meting 镜像
+   ========================================================= */
+(function () {
+  'use strict';
+
+  /* ============================================================
+     接口失效了改这里就行，其它代码不用动。
+     Meting 用法： https://域名/meting/?server=netease&type=url&id=歌曲ID&br=320
+     已知失效（别再填）：meting.jp.popipopo.cn / api.imjad.cn /
+                        api.meting.workers.dev / api.i-meto.com /
+                        api.uomg.com / api.kxzjoker.cn / api.lolimi.cn
+     找新镜像：GitHub 搜 "Meting API" 或 "meting-api 部署"，很多是别人自建可直连的。
+     ============================================================ */
+  var GD = 'https://music-api.gdstudio.xyz/api.php';
+  var VK = 'https://api.vkeys.cn/v2/music';
+  var METING = [
+    { key: 'meting-inj', label: 'Meting 镜像 ①', base: 'https://api.injahow.cn/meting/' },
+    { key: 'meting-qij', label: 'Meting 镜像 ②', base: 'https://api.qijieya.cn/meting/' }
+  ];
+  var FAV_KEY = 'lovebaka_music_favs_v1';
+
+
+  var $ = function (s) { return document.querySelector(s); };
+
+  var state = {
+    tab: 'name',
+    source: 'netease',
+    quality: 320,
+    results: [],
+    current: null,
+    urlCache: {},
+    lyricCache: {},
+    lastResolver: '',
+    recovering: false
+  };
+
+  /* ---------------- 接口健康 ---------------- */
+  var H = {
+    'vk-search': { label: 'VKeys 搜索（网易/QQ）', state: 'idle', ms: 0, fails: 0, coolUntil: 0 },
+    'meting-search': { label: 'Meting 搜索（带永久链接）', state: 'idle', ms: 0, fails: 0, coolUntil: 0 },
+    'gd-search': { label: 'GD Studio 搜索', state: 'idle', ms: 0, fails: 0, coolUntil: 0 },
+    'gd-url': { label: 'GD Studio 解析（可调音质）', state: 'idle', ms: 0, fails: 0, coolUntil: 0 },
+    'meting-inj': { label: 'Meting 镜像 ①（永久外链）', state: 'idle', ms: 0, fails: 0, coolUntil: 0 },
+    'meting-qij': { label: 'Meting 镜像 ②（永久外链）', state: 'idle', ms: 0, fails: 0, coolUntil: 0 },
+    'vk-qq': { label: 'VKeys QQ 解析（试听）', state: 'idle', ms: 0, fails: 0, coolUntil: 0 }
+  };
+
+  var HEALTH_KEY = 'lovebaka_music_health_v1';
+
+  function cooling(key) { return H[key].coolUntil > Date.now(); }
+
+  function loadHealth() {
+    var raw;
+    try { raw = JSON.parse(localStorage.getItem(HEALTH_KEY) || '{}'); } catch (e) { raw = {}; }
+    Object.keys(H).forEach(function (k) {
+      var h = raw[k];
+      if (!h) return;
+      if (h.coolUntil && h.coolUntil > Date.now()) {
+        H[k].coolUntil = h.coolUntil; H[k].state = 'cool';
+      } else if (h.state === 'fail' && h.failAt && Date.now() - h.failAt < 30 * 60000) {
+        H[k].state = 'fail'; H[k].failAt = h.failAt; H[k].fails = 1;
+      }
+    });
+  }
+
+  function saveHealth() {
+    var out = {};
+    Object.keys(H).forEach(function (k) {
+      out[k] = { state: H[k].state, failAt: H[k].failAt || 0, coolUntil: H[k].coolUntil || 0 };
+    });
+    try { localStorage.setItem(HEALTH_KEY, JSON.stringify(out)); } catch (e) {}
+  }
+
+  function renderHealth() {
+    var keys = Object.keys(H), ok = 0, bad = 0;
+    keys.forEach(function (k) {
+      if (H[k].state === 'ok') ok++;
+      if (H[k].state === 'fail' || H[k].state === 'cool') bad++;
+    });
+
+    var dot = $('#dotHealth');
+    dot.className = 'hdot ' + (ok > 0 ? 'ok' : (bad > 0 ? 'fail' : ''));
+
+    var touched = keys.some(function (k) { return H[k].state !== 'idle'; });
+    $('#healthTxt').textContent = touched ? ('接口 ' + ok + '/' + keys.length + ' 可用') : '接口：点我检测';
+
+    $('#healthList').innerHTML = keys.map(function (k) {
+      var h = H[k];
+      var txt = h.state === 'ok' ? '正常' : h.state === 'fail' ? '异常' : h.state === 'cool' ? '冷却中' : '未使用';
+      var cls = h.state === 'ok' ? 'ok' : h.state === 'fail' ? 'fail' : h.state === 'cool' ? 'cool' : '';
+      if (cooling(k) && h.state !== 'ok') { txt = '冷却中'; cls = 'cool'; }
+      var ms = h.ms ? h.ms + 'ms' : '—';
+      return '<div class="hrow"><span class="hdot ' + cls + '"></span>' +
+        '<span>' + h.label + '</span><span class="st">' + txt + '</span><span class="ms">' + ms + '</span></div>';
+    }).join('');
+  }
+
+  function callProvider(key, fn) {
+    if (!H[key]) H[key] = { label: key, state: 'idle', ms: 0, fails: 0, coolUntil: 0 };
+    var t0 = Date.now();
+    return new Promise(function (resolve) { resolve(fn()); }).then(function (v) {
+      var h = H[key];
+      h.state = 'ok'; h.fails = 0; h.ms = Date.now() - t0; h.coolUntil = 0; h.failAt = 0;
+      renderHealth(); saveHealth();
+      return v;
+    }).catch(function (e) {
+      if (e && e.songLevel) throw e;
+      var h = H[key];
+      h.fails++; h.ms = Date.now() - t0; h.failAt = Date.now();
+      if (h.fails >= 2) { h.state = 'cool'; h.coolUntil = Date.now() + 90000; }
+      else { h.state = 'fail'; }
+      renderHealth(); saveHealth();
+      throw e;
+    });
+  }
+
+  /* ---------------- 基础工具 ---------------- */
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function httpsify(u) { return String(u || '').replace(/^http:\/\//i, 'https://'); }
+  function setStatus(msg, isErr) {
+    var el = $('#status'); el.textContent = msg; el.className = 'grow' + (isErr ? ' err' : '');
+  }
+  function setRight() {
+    $('#statusRight').textContent = state.source + ' · ' + (String(state.quality) === '999' ? 'lossless' : state.quality + 'k');
+  }
+  function fmtSize(n) { return n ? (n / 1048576).toFixed(1) + ' MB' : ''; }
+  function safeName(s) { return String(s || 'music').replace(/[\\/:*?"<>|]/g, '_').slice(0, 80); }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  function saveBlob(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+
+  function fetchJSON(url, timeout) {
+    var ms = timeout || 10000;
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, ms) : null;
+    return fetch(url, { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (j) { if (timer) clearTimeout(timer); return j; })
+      .catch(function (e) {
+        if (timer) clearTimeout(timer);
+        throw (e && e.name === 'AbortError') ? new Error('请求超时') : e;
+      });
+  }
+
+  function fetchWithTimeout(url, opts, ms) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, ms || 6000) : null;
+    var o = Object.assign({ cache: 'no-store' }, opts || {});
+    if (ctl) o.signal = ctl.signal;
+    return fetch(url, o).then(function (r) { if (timer) clearTimeout(timer); return r; })
+      .catch(function (e) {
+        if (timer) clearTimeout(timer);
+        throw (e && e.name === 'AbortError') ? new Error('请求超时') : e;
+      });
+  }
+
+  /**
+   * 对冲请求：先发第一个接口，1.5 秒没回来就同时问第二个，谁先成功用谁。
+   * 死接口最多拖慢 1.5 秒，而不是把整首歌卡住。
+   */
+  function raceProviders(jobs, hedgeMs) {
+    return new Promise(function (resolve, reject) {
+      var started = 0, failed = 0, done = false, errs = [], timers = [];
+      function clearAll() { timers.forEach(clearTimeout); }
+      function launch() {
+        if (done || started >= jobs.length) return;
+        var job = jobs[started++];
+        var t = setTimeout(launch, hedgeMs);
+        timers.push(t);
+        callProvider(job.key, job.run).then(function (info) {
+          if (done) return;
+          done = true; clearAll(); resolve(info);
+        }).catch(function (e) {
+          errs.push(e); failed++;
+          if (!done && failed >= jobs.length) { done = true; clearAll(); reject(errs[0] || new Error('全部接口失败')); }
+        });
+      }
+      launch();
+    });
+  }
+
+  /* ---------------- 搜索 ---------------- */
+  function searchVK(kw, src) {
+    return fetchJSON(VK + '/' + src + '?word=' + encodeURIComponent(kw) + '&num=24', 12000)
+      .then(function (d) {
+        var arr = (d && d.data) || [];
+        if (!Array.isArray(arr) || !arr.length) throw new Error('没有结果');
+        return arr.map(function (x) {
+          if (src === 'netease') {
+            return {
+              source: 'netease', id: String(x.id), name: x.song,
+              artist: x.singer || '', album: x.album || '',
+              cover: httpsify(x.cover), picId: '', trial: false
+            };
+          }
+          return {
+            source: 'qq', id: String(x.mid || x.id), mid: String(x.mid || ''), name: x.song,
+            artist: x.singer || '', album: x.album || '',
+            cover: httpsify(x.cover), picId: '', trial: false
+          };
+        });
+      });
+  }
+
+  function searchGD(kw) {
+    return fetchJSON(GD + '?types=search&source=netease&name=' + encodeURIComponent(kw) + '&count=20&pages=1', 12000)
+      .then(function (data) {
+        if (!Array.isArray(data)) throw new Error((data && data.detail) || '接口返回异常');
+        return data.map(function (x) {
+          return {
+            source: 'netease', id: String(x.id), name: x.name,
+            artist: Array.isArray(x.artist) ? x.artist.join(' / ') : (x.artist || ''),
+            album: x.album || '', cover: '', picId: x.pic_id || '', trial: false
+          };
+        });
+      });
+  }
+
+  // Meting 搜索：一次请求就带回封面、歌词和永久外链
+  function searchMeting(kw) {
+    var u = metingOf('meting-qij').base + '?server=netease&type=search&id=' + encodeURIComponent(kw);
+    return fetchJSON(u, 12000)
+      .then(function (arr) {
+        if (!Array.isArray(arr) || !arr.length) throw new Error('没有结果');
+        var out = arr.slice(0, 30).map(function (x) {
+          var m = String(x.url || '').match(/(?:[?&]id=|\/m\/)(\d+)/);
+          return {
+            source: 'netease', id: m ? m[1] : '', name: x.name || '',
+            artist: String(x.artist || '').replace(/\s*\/\s*/g, ' / '),
+            album: '', cover: httpsify(x.pic || ''), picId: '',
+            perm: httpsify(x.url || ''), lrc: httpsify(x.lrc || ''), trial: false
+          };
+        }).filter(function (x) { return x.id; });
+        if (!out.length) throw new Error('没有结果');
+        return out;
+      });
+  }
+
+  // 中文优先走 Meting（快且带永久链接），英文优先走 VKeys，谁失败换下一个
+  function searchNetease(kw) {
+    var cjk = /[\u3040-\u30ff\u3400-\u9fff]/.test(kw);
+    var steps = cjk
+      ? [['meting-search', function () { return searchMeting(kw); }],
+         ['vk-search', function () { return searchVK(kw, 'netease'); }],
+         ['gd-search', function () { return searchGD(kw); }]]
+      : [['vk-search', function () { return searchVK(kw, 'netease'); }],
+         ['meting-search', function () { return searchMeting(kw); }],
+         ['gd-search', function () { return searchGD(kw); }]];
+    var i = 0, last = null;
+    function step() {
+      if (i >= steps.length) return Promise.reject(last || new Error('没有结果'));
+      var one = steps[i++];
+      return callProvider(one[0], one[1]).catch(function (e) { last = e; return step(); });
+    }
+    return step();
+  }
+
+  function searchQQ(kw) {
+    return callProvider('vk-search', function () { return searchVK(kw, 'tencent'); })
+      .catch(function () { return callProvider('vk-qq', function () { return searchVK(kw, 'tencent'); }); });
+  }
+
+  function doSearch(autoPlay) {
+    var kw = $('#kw').value.trim();
+    if (!kw) { setStatus('请先输入歌名或歌手名', true); $('#kw').focus(); return; }
+
+    $('#btnSearch').disabled = true;
+    setStatus('正在搜索「' + kw + '」…');
+    state.results = [];
+    renderList();
+
+    var p = state.source === 'qq' ? searchQQ(kw) : searchNetease(kw);
+
+    p.then(function (list) {
+      state.results = list;
+      renderList();
+      setStatus('找到 ' + list.length + ' 首，点「播放」试听或「下载」保存');
+      loadCovers();
+      if (autoPlay && list.length) playSong(list[0]);
+    }).catch(function (e) {
+      setStatus('搜索失败：' + e.message + '（接口可能限流，稍后重试，或点左上角看接口状态）', true);
+      showEmpty('没有搜到结果。可以换个关键词，或检查网络后重试。');
+    }).then(function () {
+      $('#btnSearch').disabled = false;
+    });
+  }
+
+  /* ---------------- 解析 ---------------- */
+  function resolveGD(id, quality) {
+    return fetchJSON(GD + '?types=url&source=netease&id=' + encodeURIComponent(id) + '&br=' + quality, 5000)
+      .then(function (d) {
+        if (!d || !d.url) {
+          var e1 = new Error('网易云没有给出这首的地址');
+          e1.songLevel = true;
+          throw e1;
+        }
+        return { url: d.url, br: d.br || quality, size: d.size || 0, key: 'gd-url', permanent: false, quality: quality };
+      });
+  }
+
+  function metingOf(key) {
+    for (var i = 0; i < METING.length; i++) if (METING[i].key === key) return METING[i];
+    return null;
+  }
+
+  // Meting 只探活 2 个字节，返回的是"永久 302 地址"
+  function resolveMeting(key, id, br) {
+    var m = metingOf(key);
+    if (!m) throw new Error('未知镜像');
+    var u = m.base + '?server=netease&type=url&id=' + encodeURIComponent(id) +
+            (br ? '&br=' + br : '');
+    return fetchWithTimeout(u, { headers: { Range: 'bytes=0-1' } }, 7000)
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return { url: u, br: Number(br) || 0, size: 0, key: key, permanent: true, quality: '永久外链' };
+      });
+  }
+
+  function parseSize(txt) {
+    var m = String(txt || '').match(/([\d.]+)\s*MB/i);
+    return m ? Math.round(parseFloat(m[1]) * 1048576) : 0;
+  }
+
+  function resolveQQ(song) {
+    var mid = song.mid || song.id;
+    return fetchJSON(VK + '/tencent?mid=' + encodeURIComponent(mid), 12000)
+      .then(function (d) {
+        var data = (d && d.data) || {};
+        if (Array.isArray(data) || !data.url) {
+          var err = new Error('这首 QQ 拿不到地址（多半是会员独占或无版权）');
+          err.songLevel = true;
+          throw err;
+        }
+        var q = String(data.quality || '');
+        var kbps = parseInt(data.kbps, 10) || 0;
+        return {
+          url: httpsify(data.url), kbps: kbps, quality: q,
+          size: parseSize(data.size), key: 'vk-qq', permanent: false,
+          trial: /试听/.test(q) || kbps < 100
+        };
+      });
+  }
+
+  function cacheKey(s) { return s.source + ':' + (s.mid || s.id) + ':' + (s.source === 'netease' ? state.quality : 'q'); }
+
+  function resolveSong(song) {
+    var ck = cacheKey(song);
+    var hit = state.urlCache[ck];
+    if (hit && hit.exp > Date.now()) return Promise.resolve(hit.info);
+
+    if (song.source === 'qq') {
+      return callProvider('vk-qq', function () { return resolveQQ(song); }).then(function (info) {
+        state.urlCache[ck] = { info: info, exp: Date.now() + 10 * 60000 };
+        return info;
+      });
+    }
+
+    var qs = [];
+    [String(state.quality), '320', '128'].forEach(function (q) { if (qs.indexOf(q) < 0) qs.push(q); });
+
+    var order = ['gd-url', 'meting-inj', 'meting-qij'];
+    if (state.lastResolver && order.indexOf(state.lastResolver) >= 0) {
+      order.splice(order.indexOf(state.lastResolver), 1);
+      order.unshift(state.lastResolver);
+    }
+
+    function badness(k) {
+      if (cooling(k)) return 2;
+      var h = H[k] || {};
+      return (h.state === 'fail' && h.failAt && Date.now() - h.failAt < 30 * 60000) ? 1 : 0;
+    }
+    order.sort(function (a, b) { return badness(a) - badness(b); });
+
+    var lastErr = null;
+    function tryQuality(qi) {
+      if (qi >= qs.length) return Promise.reject(lastErr || new Error('所有解析接口都没拿到地址'));
+      var q = qs[qi];
+      var jobs = order.map(function (k) {
+        return {
+          key: k,
+          run: k === 'gd-url'
+            ? function () { return resolveGD(song.id, q); }
+            : function () { return resolveMeting(k, song.id, q); }
+        };
+      });
+
+      return raceProviders(jobs, 1500).then(function (info) {
+        if (!info || !info.url) throw new Error('空地址');
+        state.lastResolver = info.key;
+        state.urlCache[ck] = { info: info, exp: Date.now() + (info.permanent ? 6 * 3600 * 1000 : 20 * 60000) };
+        return info;
+      }).catch(function (e) {
+        lastErr = e;
+        return tryQuality(qi + 1);
+      });
+    }
+    return tryQuality(0);
+  }
+
+  /* ---------------- 列表 ---------------- */
+  function showEmpty(text) {
+    var em = $('#empty');
+    em.textContent = text || '没有结果';
+    em.style.display = 'block';
+  }
+
+  function isFav(song) {
+    return loadFavs().some(function (f) { return f.source === song.source && f.id === song.id; });
+  }
+
+  function renderList() {
+    var list = $('#list');
+    if (!state.results.length) { list.innerHTML = ''; showEmpty(); return; }
+    $('#empty').style.display = 'none';
+
+    list.innerHTML = state.results.map(function (s, i) {
+      var cover = s.cover
+        ? '<img src="' + esc(s.cover) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">'
+        : '<img data-pic="' + esc(s.picId) + '" alt="" style="display:none" onerror="this.remove()">';
+      var badge = (s.source === 'qq' && s.trial) ? '<span class="badge">试听</span>' : '';
+      var fav = isFav(s);
+      return '<div class="row" data-i="' + i + '">' +
+        '<div class="num">' + (i + 1) + '</div>' +
+        '<div class="cover"><div class="ph">♪</div>' + cover + '</div>' +
+        '<div class="cell"><div class="sname">' + esc(s.name) + badge + '</div>' +
+          '<div class="sartist">' + esc(s.artist) + '</div></div>' +
+        '<div class="album">' + esc(s.album) + '</div>' +
+        '<div><button class="star' + (fav ? ' on' : '') + '" data-act="fav" data-i="' + i + '" title="收藏 / 取消收藏">' + (fav ? "♥" : "♡") + '</button></div>' +
+        '<div class="ops">' +
+          '<button data-act="play" data-i="' + i + '">播放</button>' +
+          '<button data-act="download" data-i="' + i + '">下载</button>' +
+          '<button data-act="link" data-i="' + i + '">外链</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    markPlaying();
+  }
+
+  function markPlaying() {
+    var rows = document.querySelectorAll('#list .row');
+    for (var i = 0; i < rows.length; i++) {
+      var s = state.results[Number(rows[i].dataset.i)];
+      var on = state.current && s && state.current.song.id === s.id && state.current.song.source === s.source;
+      rows[i].classList.toggle('playing', !!on);
+    }
+  }
+
+  function loadCovers() {
+    var imgs = [].slice.call(document.querySelectorAll('#list img[data-pic]'));
+    var queue = imgs.filter(function (img) { return img.dataset.pic; }).slice(0, 8);
+    var idx = 0;
+    function next() {
+      if (idx >= queue.length) return;
+      var img = queue[idx++];
+      var picId = img.dataset.pic;
+      fetchJSON(GD + '?types=pic&source=netease&id=' + encodeURIComponent(picId) + '&size=200', 8000)
+        .then(function (d) { if (d && d.url) { img.src = d.url; img.style.display = 'block'; } })
+        .catch(function () {})
+        .then(function () { setTimeout(next, 200); });
+    }
+    next();
+  }
+
+  /* ---------------- 播放 ---------------- */
+  function playSong(song) {
+    state.current = { song: song };
+    markPlaying();
+
+    $('#nowName').textContent = song.name + ' — ' + (song.artist || '');
+    $('#nowTag').textContent = '解析中…';
+    setStatus('正在解析《' + song.name + '》…');
+
+    resolveSong(song).then(function (info) {
+      audio.src = info.url;
+      var p = audio.play();
+      if (p && p.catch) p.catch(function (err) {
+        if (err && err.name === 'NotAllowedError') setStatus('浏览器拦住了自动播放：点播放器上的 ▶ 就开始（地址已准备好）');
+      });
+
+      var bits = [];
+      if (info.kbps) bits.push(info.kbps + 'kbps');
+      else if (info.br) bits.push(info.br + 'k');
+      if (info.permanent) bits.push('永久外链');
+      if (info.size) bits.push(fmtSize(info.size));
+      if (!info.permanent) bits.push('临时直链');
+      $('#nowTag').textContent = bits.join(' · ');
+
+      $('#linkInput').value = info.url;
+      setStatus('正在播放：' + song.name + '（' + (H[info.key] ? H[info.key].label : info.key) + '）');
+
+      if (song.source === 'qq' && info.trial) {
+        setStatus('注意：QQ 这条只有 ' + (info.kbps ? info.kbps + 'kbps' : '试听') + '，可能是试听片段或低码率版本', true);
+      }
+      loadLyric(song);
+    }).catch(function (e) {
+      $('#nowTag').textContent = '解析失败';
+      setStatus('解析失败：' + e.message + '（可点左上角「接口」看状态）', true);
+    });
+  }
+
+  /* ---------------- 歌词 ---------------- */
+  function loadLyric(song) {
+    var box = $('#lyric'), btn = $('#btnLyric');
+    box.classList.remove('on'); box.textContent = ''; btn.style.display = 'none';
+    if (song.source !== 'netease') return;
+
+    var show = function (text) {
+      if (!text) return;
+      box.textContent = text;
+      btn.style.display = 'inline-block';
+    };
+    if (state.lyricCache[song.id]) { show(state.lyricCache[song.id]); return; }
+
+    var fromMeting = song.lrc
+      ? fetch(song.lrc, { cache: 'no-store' })
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+          .then(function (txt) {
+            var t = String(txt || '').replace(/\[\d{2}:\d{2}[.:]\d{2,3}\]/g, '').replace(/\n{3,}/g, '\n\n').trim();
+            if (!t) throw new Error('空歌词');
+            return t;
+          })
+      : Promise.reject(new Error('无歌词地址'));
+
+    fromMeting.catch(function () {
+      return fetchJSON(GD + '?types=lyric&source=netease&id=' + encodeURIComponent(song.id), 10000);
+    })
+      .then(function (d) {
+        var text = typeof d === 'string' ? d : ((d && d.lyric) || '');
+        text = text.replace(/\[\d{2}:\d{2}[.:]\d{2,3}\]/g, '').replace(/\n{3,}/g, '\n\n').trim();
+        if (text) { state.lyricCache[song.id] = text; show(text); }
+      }).catch(function () {});
+  }
+
+  /* ---------------- 下载 ---------------- */
+  function download(song) {
+    var filename = safeName(song.name + (song.artist ? ' - ' + song.artist : '')) + '.mp3';
+    var chunks = [], received = 0, total = 0;
+
+    setStatus('正在解析《' + song.name + '》的下载地址…');
+
+    resolveSong(song).then(function (info) {
+      setStatus('开始下载：' + filename);
+      return fetch(info.url, { cache: 'no-store' }).then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        total = Number(res.headers.get('content-length')) || 0;
+
+        if (res.body && res.body.getReader) {
+          var reader = res.body.getReader();
+          var pump = function () {
+            return reader.read().then(function (r) {
+              if (r.done) return;
+              chunks.push(r.value);
+              received += r.value.length;
+              setStatus('下载中 ' + fmtSize(received) + (total ? ' / ' + fmtSize(total) : ''));
+              return pump();
+            });
+          };
+          return pump();
+        }
+        return res.arrayBuffer().then(function (buf) { chunks.push(new Uint8Array(buf)); });
+      });
+    }).then(function () {
+      var blob = new Blob(chunks, { type: 'audio/mpeg' });
+      if (blob.size < 4096) throw new Error('文件为空，可能是试听片段或版权限制');
+      saveBlob(blob, filename);
+      setStatus('已保存：' + filename + '（' + fmtSize(blob.size) + '）');
+    }).catch(function (e) {
+      var info = (state.urlCache[cacheKey(song)] || {}).info;
+      if (info && info.url && !chunks.length) {
+        copyText(info.url);
+        openDialog(song, info);
+        setStatus('浏览器读不到音频字节（跨域被拦 / 网络中断），直链已复制，可粘贴到地址栏另存', true);
+      } else if (info && info.url) {
+        setStatus('下载中断：' + e.message + '（已收到 ' + fmtSize(received) + '）', true);
+      } else {
+        setStatus('下载失败：' + e.message, true);
+      }
+    });
+  }
+
+  /* ---------------- 收藏 ---------------- */
+  function loadFavs() {
+    try { return JSON.parse(localStorage.getItem(FAV_KEY) || '[]') || []; }
+    catch (e) { return []; }
+  }
+  function saveFavs(arr) {
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(arr.slice(0, 400))); } catch (e) {}
+  }
+
+  function toggleFav(song) {
+    var arr = loadFavs(), i = -1;
+    for (var k = 0; k < arr.length; k++) {
+      if (arr[k].source === song.source && arr[k].id === song.id) { i = k; break; }
+    }
+    if (i >= 0) { arr.splice(i, 1); setStatus('已取消收藏'); }
+    else {
+      arr.unshift({
+        source: song.source, id: song.id, name: song.name,
+        artist: song.artist || '', album: song.album || '', cover: song.cover || ''
+      });
+      setStatus('已加入歌单（存在本机浏览器）');
+    }
+    saveFavs(arr);
+    renderFavs();
+    renderList();
+  }
+
+  function renderFavs() {
+    var arr = loadFavs();
+    $('#favCount').textContent = arr.length;
+    var box = $('#favList');
+    if (!arr.length) {
+      box.innerHTML = '<div style="font-size:12px;color:#777;padding:6px 0">还没有收藏。点列表里的 ● 就能加进来。</div>';
+      return;
+    }
+    box.innerHTML = arr.map(function (f, i) {
+      return '<div class="favrow">' +
+        '<div><div class="fn">' + esc(f.name) + '</div><div class="fa">' + esc(f.artist) +
+        ' · ' + (f.source === 'qq' ? 'QQ' : '网易云') + '</div></div>' +
+        '<div class="fb">' +
+          '<button data-fav-act="play" data-fav-i="' + i + '">播放</button>' +
+          '<button data-fav-act="download" data-fav-i="' + i + '">下载</button>' +
+          '<button data-fav-act="share" data-fav-i="' + i + '">链接</button>' +
+          '<button data-fav-act="del" data-fav-i="' + i + '">移除</button>' +
+        '</div></div>';
+    }).join('');
+  }
+
+  /* ---------------- 外链 / 弹窗 ---------------- */
+  function withBr(u, br) {
+    if (!u) return u;
+    return /[?&]br=/.test(u) ? u : (u + (u.indexOf('?') >= 0 ? '&' : '?') + 'br=' + br);
+  }
+
+  function permLink(song, idx) {
+    var br = String(state.quality) === '999' ? '999' : (String(state.quality) === '128' ? '128' : '320');
+    var m = METING[idx || 0];
+    return m.base + '?server=netease&type=url&id=' + encodeURIComponent(song.id) + '&br=' + br;
+  }
+  function shareLink(song) {
+    return location.origin + location.pathname + '?id=' + encodeURIComponent(song.id) +
+      '&s=' + song.source + (song.name ? '&n=' + encodeURIComponent(song.name) : '');
+  }
+
+  function openDialog(song, info) {
+    $('#dlgTitle').textContent = song.name + ' — ' + (song.artist || '');
+
+    var isNe = song.source === 'netease';
+    $('#permBox').style.display = isNe ? 'block' : 'none';
+    if (isNe) {
+      var brNow = String(state.quality) === '999' ? '999' : (String(state.quality) === '128' ? '128' : '320');
+      $('#dlgPerm').value = song.perm ? withBr(song.perm, brNow) : permLink(song, 0);
+      $('#btnCopyPerm2').style.display = METING.length > 1 ? 'inline-block' : 'none';
+    }
+    $('#dlgTemp').value = (info && info.url) || '';
+    $('#dlgTempLabel').textContent = (info && info.permanent)
+      ? '直链（就是上面那条永久地址，可直接丢给下载器）'
+      : '临时直链（CDN 签名，几十分钟到几小时过期）';
+    $('#mask').dataset.song = JSON.stringify({ id: song.id, source: song.source, name: song.name, artist: song.artist || '' });
+    $('#mask').classList.add('on');
+  }
+  function closeDialog() { $('#mask').classList.remove('on'); }
+  function dlgSong() {
+    try { return JSON.parse($('#mask').dataset.song || '{}'); } catch (e) { return {}; }
+  }
+
+  /* ---------------- ID / 链接模式 ---------------- */
+  function parseId(text) {
+    var t = String(text).trim();
+    var m = t.match(/^\d+$/);
+    if (m) return m[0];
+    m = t.match(/[?&]id=(\d+)/);
+    if (m) return m[1];
+    m = t.match(/song\/(\d+)/);
+    if (m) return m[1];
+    return '';
+  }
+
+  function playById(id) {
+    var s = {
+      source: state.source === 'qq' ? 'qq' : 'netease',
+      id: id, name: '歌曲 #' + id, artist: '（按 ID 解析）',
+      album: '', cover: '', picId: '', trial: false
+    };
+    state.results = [s];
+    renderList();
+    playSong(s);
+  }
+
+  /* ---------------- 导出 ---------------- */
+  function exportM3U() {
+    var arr = loadFavs();
+    if (!arr.length) { setStatus('歌单是空的，先收藏几首', true); return; }
+    var lines = ['#EXTM3U'], n = 0;
+    arr.forEach(function (f) {
+      if (f.source !== 'netease') return;
+      lines.push('#EXTINF:-1,' + f.artist + ' - ' + f.name);
+      lines.push(permLink(f, 0));
+      n++;
+    });
+    if (!n) { setStatus('歌单里只有 QQ 歌曲，没有永久链接可导', true); return; }
+    saveBlob(new Blob([lines.join('\n')], { type: 'audio/x-mpegurl' }), '爱9之家歌单.m3u');
+    setStatus('已导出 ' + n + ' 首（永久链接，可直接拖进播放器）');
+  }
+
+  function exportJSON() {
+    var arr = loadFavs();
+    if (!arr.length) { setStatus('歌单是空的', true); return; }
+    saveBlob(new Blob([JSON.stringify(arr, null, 2)], { type: 'application/json' }), '爱9之家歌单备份.json');
+    setStatus('已备份 ' + arr.length + ' 首');
+  }
+
+  function importJSON(file) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var arr = JSON.parse(String(reader.result));
+        if (!Array.isArray(arr)) throw new Error('格式不对');
+        var cur = loadFavs(), ids = {}, added = 0;
+        cur.forEach(function (f) { ids[f.source + ':' + f.id] = 1; });
+        arr.forEach(function (f) {
+          if (!f || !f.id || !f.source) return;
+          if (ids[f.source + ':' + f.id]) return;
+          ids[f.source + ':' + f.id] = 1;
+          cur.push(f); added++;
+        });
+        saveFavs(cur);
+        renderFavs(); renderList();
+        setStatus('导入完成，新增 ' + added + ' 首');
+      } catch (e) {
+        setStatus('导入失败：' + e.message, true);
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  /* ---------------- 健康检测 ---------------- */
+  function checkAll() {
+    Object.keys(H).forEach(function (k) { H[k].fails = 0; H[k].coolUntil = 0; H[k].state = 'idle'; H[k].failAt = 0; });
+    renderHealth();
+    callProvider('vk-search', function () { return searchVK('test', 'netease'); }).catch(function () {});
+    callProvider('gd-search', function () { return searchGD('test'); }).catch(function () {});
+    callProvider('gd-url', function () { return resolveGD('1951069525', '128'); }).catch(function () {});
+    METING.forEach(function (m) {
+      callProvider(m.key, function () { return resolveMeting(m.key, '1951069525'); }).catch(function () {});
+    });
+    setTimeout(renderHealth, 6000);
+  }
+
+  /* ---------------- 事件 ---------------- */
+  $('#btnSearch').addEventListener('click', function () {
+    if (state.tab === 'name') { doSearch(); return; }
+    var v = $('#kw').value.trim();
+    if (!v) { setStatus('请输入 ID 或歌曲链接', true); return; }
+    var id = parseId(v);
+    if (!id) { setStatus('没识别出 ID。支持：纯数字 ID、music.163.com/...?id=xxx 链接', true); return; }
+    setStatus('正在解析 ID：' + id + '…');
+    playById(id);
+  });
+
+  $('#kw').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') $('#btnSearch').click();
+  });
+
+  $('#btnClear').addEventListener('click', function () {
+    $('#kw').value = '';
+    state.results = []; state.current = null;
+    renderList();
+    showEmpty('输入歌名或歌手，点「搜索」开始 —— 也可以在「音乐 ID / 音乐地址」里直接解析');
+    setStatus('就绪'); $('#kw').focus();
+  });
+
+  document.querySelectorAll('.tab').forEach(function (t) {
+    t.addEventListener('click', function () {
+      document.querySelectorAll('.tab').forEach(function (x) { x.classList.remove('on'); });
+      t.classList.add('on');
+      state.tab = t.dataset.tab;
+      var input = $('#kw');
+      if (state.tab === 'name') input.placeholder = '例如：不要说话 陈奕迅（按 / 键聚焦）';
+      else if (state.tab === 'id') input.placeholder = '例如：25906124（歌曲数字 ID）';
+      else input.placeholder = '粘贴歌曲链接，例如 https://music.163.com/song?id=25906124';
+      input.focus();
+      setStatus('模式：' + (state.tab === 'name' ? '按歌名搜索' : state.tab === 'id' ? '按歌曲 ID 解析' : '按链接解析'));
+    });
+  });
+
+  $('#sources').addEventListener('change', function (e) {
+    if (e.target.name !== 'src') return;
+    state.source = e.target.value;
+    state.urlCache = {};
+    setRight();
+    setStatus('音源切换为：' + (state.source === 'qq' ? 'QQ 音乐（只有试听，建议用网易云）' : '网易云音乐'));
+  });
+
+  $('#quality').addEventListener('change', function (e) {
+    state.quality = e.target.value;
+    state.urlCache = {};
+    setRight();
+    setStatus('音质切换到 ' + (String(state.quality) === '999' ? '无损' : state.quality + 'kbps') + '（拿不到会自动降级）');
+  });
+
+  $('#list').addEventListener('click', function (e) {
+    var btn = e.target.closest('button');
+    if (!btn) return;
+    var i = Number(btn.dataset.i);
+    var s = state.results[i];
+    if (!s) return;
+
+    if (btn.dataset.act === 'play') { playSong(s); return; }
+    if (btn.dataset.act === 'fav') { toggleFav(s); return; }
+    if (btn.dataset.act === 'download') { download(s); return; }
+    if (btn.dataset.act === 'link') {
+      setStatus('正在获取外链…');
+      resolveSong(s).then(function (info) {
+        openDialog(s, info);
+        setStatus('外链已生成');
+      }).catch(function (err) { setStatus('获取外链失败：' + err.message, true); });
+    }
+  });
+
+  $('#favList').addEventListener('click', function (e) {
+    var btn = e.target.closest('button');
+    if (!btn) return;
+    var arr = loadFavs();
+    var i = Number(btn.dataset.favI);
+    var f = arr[i];
+    if (!f) return;
+
+    if (btn.dataset.favAct === 'play') { playSong(f); return; }
+    if (btn.dataset.favAct === 'download') { download(f); return; }
+    if (btn.dataset.favAct === 'share') {
+      resolveSong(f).then(function (info) { openDialog(f, info); })
+        .catch(function (err) { setStatus('获取外链失败：' + err.message, true); });
+      return;
+    }
+    if (btn.dataset.favAct === 'del') {
+      arr.splice(i, 1);
+      saveFavs(arr); renderFavs(); renderList();
+      setStatus('已移除');
+    }
+  });
+
+  $('#chipHealth').addEventListener('click', function () {
+    var p = $('#healthPanel');
+    p.classList.toggle('on');
+    this.classList.toggle('on', p.classList.contains('on'));
+  });
+  $('#chipFav').addEventListener('click', function () {
+    var p = $('#favPanel');
+    p.classList.toggle('on');
+    this.classList.toggle('on', p.classList.contains('on'));
+    renderFavs();
+  });
+
+  $('#btnCheck').addEventListener('click', checkAll);
+  $('#btnExportM3U').addEventListener('click', exportM3U);
+  $('#btnExportJSON').addEventListener('click', exportJSON);
+  $('#btnImportJSON').addEventListener('click', function () { $('#fileJSON').click(); });
+  $('#fileJSON').addEventListener('change', function (e) {
+    if (e.target.files && e.target.files[0]) importJSON(e.target.files[0]);
+    e.target.value = '';
+  });
+  $('#btnClearFav').addEventListener('click', function () {
+    if (!loadFavs().length) return;
+    if (!window.confirm('确定清空整个歌单？（建议先「备份 JSON」）')) return;
+    saveFavs([]); renderFavs(); renderList(); setStatus('歌单已清空');
+  });
+
+  $('#btnLyric').addEventListener('click', function () { $('#lyric').classList.toggle('on'); });
+
+  $('#btnCopyLink').addEventListener('click', function () {
+    var v = $('#linkInput').value;
+    if (!v) { setStatus('还没有可复制的直链，先播放一首', true); return; }
+    copyText(v).then(function () { setStatus('直链已复制到剪贴板'); });
+  });
+  $('#btnOpenLink').addEventListener('click', function () {
+    var v = $('#linkInput').value;
+    if (!v) { setStatus('还没有直链', true); return; }
+    window.open(v, '_blank');
+  });
+
+  $('#btnCloseDlg').addEventListener('click', closeDialog);
+  $('#mask').addEventListener('click', function (e) { if (e.target === $('#mask')) closeDialog(); });
+  $('#btnCopyDlg').addEventListener('click', function () {
+    copyText($('#dlgTemp').value).then(function () { setStatus('临时直链已复制'); });
+  });
+  $('#btnCopyPerm').addEventListener('click', function () {
+    copyText($('#dlgPerm').value).then(function () { setStatus('永久外链已复制，放进 <audio src> 就能用'); });
+  });
+  $('#btnCopyPerm2').addEventListener('click', function () {
+    var s = dlgSong();
+    copyText(permLink({ id: s.id, perm: s.perm }, 1)).then(function () { setStatus('备用镜像链接已复制'); });
+  });
+  $('#btnCopyShare').addEventListener('click', function () {
+    var s = dlgSong();
+    copyText(shareLink(s)).then(function () { setStatus('分享链接已复制，对方打开会自动解析'); });
+  });
+  $('#btnOpenDlg').addEventListener('click', function () {
+    window.open($('#dlgTemp').value, '_blank');
+  });
+
+  // 只有几十秒 => 这是试听片段，明确告诉用户
+  audio.addEventListener('loadedmetadata', function () {
+    if (!state.current) return;
+    var d = audio.duration;
+    if (d > 0 && d < 45) {
+      if ($('#nowTag').textContent.indexOf('试听') < 0) $('#nowTag').textContent += ' · 试听片段';
+      setStatus('注意：这首只有 ' + Math.round(d) + ' 秒，是该曲的试听片段（完整版要会员或换别的版本）', true);
+    }
+  });
+
+  // 播放失败自动换接口重试一次
+  audio.addEventListener('error', function () {
+    if (!audio.src || !state.current || state.recovering) return;
+    var song = state.current.song;
+    var ck = cacheKey(song);
+    var info = (state.urlCache[ck] || {}).info;
+    state.recovering = true;
+
+    if (info && info.key && H[info.key]) {
+      H[info.key].fails = 2;
+      H[info.key].state = 'cool';
+      H[info.key].coolUntil = Date.now() + 90000;
+      renderHealth();
+    }
+    delete state.urlCache[ck];
+    setStatus('这条直链播不了，正在换接口重试…', true);
+
+    setTimeout(function () {
+      resolveSong(song).then(function (next) {
+        state.recovering = false;
+        if (!next) return;
+        audio.src = next.url;
+        var p = audio.play(); if (p && p.catch) p.catch(function () {});
+        $('#linkInput').value = next.url;
+        $('#nowTag').textContent = [next.br ? next.br + 'k' : '', next.permanent ? '永久链接' : '临时链接'].filter(Boolean).join(' · ');
+        setStatus('已换用 ' + (H[next.key] ? H[next.key].label : next.key) + ' 重新播放');
+      }).catch(function () {
+        state.recovering = false;
+        setStatus('所有接口都失败了，稍后再试或换音源', true);
+      });
+    }, 350);
+  });
+
+  // 快捷键：/ 聚焦搜索，空格播放暂停，Esc 关弹窗
+  document.addEventListener('keydown', function (e) {
+    var tag = (document.activeElement && document.activeElement.tagName) || '';
+    var typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+
+    if (e.key === 'Escape') { closeDialog(); return; }
+    if (!typing && e.key === '/') { e.preventDefault(); $('#kw').focus(); return; }
+    if (!typing && (e.key === ' ' || e.key === 'Spacebar')) {
+      if (!audio.src) return;
+      e.preventDefault();
+      if (audio.paused) { var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
+      else audio.pause();
+    }
+  });
+
+  // 深链：?id=xxx&s=netease&n=歌名
+  function bootDeepLink() {
+    var q = new URLSearchParams(location.search);
+    var id = q.get('id');
+    if (!id) return;
+    var src = q.get('s') === 'qq' ? 'qq' : 'netease';
+    var name = q.get('n') || ('歌曲 #' + id);
+    state.source = src;
+    var radio = document.querySelector('input[name="src"][value="' + src + '"]');
+    if (radio) radio.checked = true;
+    setRight();
+    var s = { source: src, id: id, name: name, artist: '（来自分享链接）', album: '', cover: '', picId: '', trial: false };
+    state.results = [s];
+    renderList();
+    playSong(s);
+  }
+
+  /* ---------------- 初始化 ---------------- */
+  loadHealth();
+  setRight();
+  renderHealth();
+  renderFavs();
+  bootDeepLink();
+  setTimeout(function () { if (!$('#kw').value) $('#kw').focus(); }, 150);
+})();
+</script>
+</body>
+</html>
